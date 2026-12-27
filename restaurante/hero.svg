@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sala de restaurante com mesas postas e luzes quentes">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b4535"/>
+      <stop offset="1" stop-color="#0e271e"/>
+    </linearGradient>
+    <pattern id="tiles" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M0 0H46M0 0V46" stroke="#2f6a52" stroke-width="1.6" opacity="0.5"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.8"/>
+      <stop offset="0.45" stop-color="#f5b94a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f5b94a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b54e"/>
+      <stop offset="1" stop-color="#a9741a"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ef"/>
+      <stop offset="1" stop-color="#cfc4b0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132a21"/>
+      <stop offset="1" stop-color="#0a1813"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="75%">
+      <stop offset="0.55" stop-color="#0a1813" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a1813" stop-opacity="0.65"/>
+    </radialGradient>
+    <g id="copo">
+      <path d="M-11,0 L11,0 Q11,24 0,28 Q-11,24 -11,0 Z" fill="#ffffff" opacity="0.28"/>
+      <path d="M-11,0 L11,0 Q11,24 0,28 Q-11,24 -11,0 Z" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+      <rect x="-1.5" y="28" width="3" height="19" fill="#ffffff" opacity="0.35"/>
+      <ellipse cx="0" cy="47" rx="11" ry="2.8" fill="#ffffff" opacity="0.38"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#wall)"/>
+  <rect width="1200" height="292" fill="url(#tiles)"/>
+  <rect y="292" width="1200" height="128" fill="url(#floor)"/>
+  <rect y="292" width="1200" height="3" fill="#3e7a62" opacity="0.5"/>
+
+  <g opacity="0.85">
+    <rect x="0" y="152" width="290" height="7" rx="2" fill="#6b4524"/>
+    <rect x="910" y="152" width="290" height="7" rx="2" fill="#6b4524"/>
+    <g fill="#0e271e" stroke="#3e7a62" stroke-width="1.2" stroke-opacity="0.5">
+      <rect x="30" y="112" width="16" height="40" rx="3"/>
+      <rect x="54" y="118" width="16" height="34" rx="3"/>
+      <rect x="78" y="108" width="16" height="44" rx="3"/>
+      <rect x="102" y="116" width="16" height="36" rx="3"/>
+      <rect x="126" y="110" width="16" height="42" rx="3"/>
+      <rect x="150" y="120" width="16" height="32" rx="3"/>
+      <rect x="174" y="112" width="16" height="40" rx="3"/>
+      <rect x="198" y="118" width="16" height="34" rx="3"/>
+      <rect x="222" y="108" width="16" height="44" rx="3"/>
+      <rect x="246" y="116" width="16" height="36" rx="3"/>
+      <rect x="940" y="112" width="16" height="40" rx="3"/>
+      <rect x="964" y="118" width="16" height="34" rx="3"/>
+      <rect x="988" y="108" width="16" height="44" rx="3"/>
+      <rect x="1012" y="116" width="16" height="36" rx="3"/>
+      <rect x="1036" y="110" width="16" height="42" rx="3"/>
+      <rect x="1060" y="120" width="16" height="32" rx="3"/>
+      <rect x="1084" y="112" width="16" height="40" rx="3"/>
+      <rect x="1108" y="118" width="16" height="34" rx="3"/>
+      <rect x="1132" y="108" width="16" height="44" rx="3"/>
+      <rect x="1156" y="116" width="16" height="36" rx="3"/>
+    </g>
+  </g>
+
+  <g>
+    <circle cx="250" cy="128" r="185" fill="url(#glow)"/>
+    <circle cx="600" cy="128" r="205" fill="url(#glow)"/>
+    <circle cx="950" cy="128" r="185" fill="url(#glow)"/>
+    <g stroke="#0a1813" stroke-width="3">
+      <line x1="250" y1="0" x2="250" y2="78"/>
+      <line x1="600" y1="0" x2="600" y2="70"/>
+      <line x1="950" y1="0" x2="950" y2="78"/>
+    </g>
+    <g fill="url(#lamp)">
+      <path d="M206 122 L294 122 L272 76 L228 76 Z"/>
+      <path d="M552 114 L648 114 L625 66 L575 66 Z"/>
+      <path d="M906 122 L994 122 L972 76 L928 76 Z"/>
+    </g>
+    <ellipse cx="250" cy="122" rx="44" ry="7" fill="#ffe9a8"/>
+    <ellipse cx="600" cy="114" rx="48" ry="7" fill="#ffe9a8"/>
+    <ellipse cx="950" cy="122" rx="44" ry="7" fill="#ffe9a8"/>
+  </g>
+
+  <g>
+    <g>
+      <rect x="522" y="270" width="22" height="46" rx="4" fill="#3b2a1c"/>
+      <rect x="656" y="270" width="22" height="46" rx="4" fill="#3b2a1c"/>
+      <polygon points="545,258 655,258 672,330 528,330" fill="url(#cloth)"/>
+      <rect x="528" y="330" width="144" height="5" fill="#a89b84" opacity="0.55"/>
+      <use href="#copo" x="566" y="211"/>
+      <use href="#copo" x="634" y="211"/>
+      <use href="#copo" x="600" y="223"/>
+    </g>
+    <g>
+      <rect x="118" y="316" width="26" height="80" rx="5" fill="#3b2a1c"/>
+      <rect x="356" y="316" width="26" height="80" rx="5" fill="#3b2a1c"/>
+      <polygon points="146,300 354,300 392,404 108,404" fill="url(#cloth)"/>
+      <rect x="108" y="404" width="284" height="6" fill="#a89b84" opacity="0.55"/>
+      <path d="M160 300 L232 404 M340 300 L268 404" stroke="#c9bda8" stroke-width="2" opacity="0.5" fill="none"/>
+      <use href="#copo" x="185" y="253"/>
+      <use href="#copo" x="315" y="253"/>
+      <use href="#copo" x="250" y="265"/>
+    </g>
+    <g>
+      <rect x="818" y="316" width="26" height="80" rx="5" fill="#3b2a1c"/>
+      <rect x="1056" y="316" width="26" height="80" rx="5" fill="#3b2a1c"/>
+      <polygon points="846,300 1054,300 1092,404 808,404" fill="url(#cloth)"/>
+      <rect x="808" y="404" width="284" height="6" fill="#a89b84" opacity="0.55"/>
+      <path d="M860 300 L932 404 M1040 300 L968 404" stroke="#c9bda8" stroke-width="2" opacity="0.5" fill="none"/>
+      <use href="#copo" x="885" y="253"/>
+      <use href="#copo" x="1015" y="253"/>
+      <use href="#copo" x="950" y="265"/>
+    </g>
+  </g>
+
+  <rect width="1200" height="420" fill="url(#vignette)"/>
+</svg>
