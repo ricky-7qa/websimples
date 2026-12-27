@@ -3,372 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Restaurante Exemplo — Cozinha portuguesa no Porto</title>
-  <meta name="description" content="Restaurante de bairro no Porto. Menu, horário, localização e contactos. Página de exemplo da WebSimples." />
+  <title>Restaurante Exemplo — Porto</title>
+  <meta name="description" content="Cozinha portuguesa no Porto. Menu, horário, localização e contactos. Página de exemplo da WebSimples." />
   <style>
     :root {
-      --bg: #fbf7ef;
-      --surface: #ffffff;
-      --ink: #22302b;
-      --muted: #5f6f68;
-      --green: #1f4d3a;
-      --green-dark: #163a2b;
-      --gold: #c9942a;
-      --line: #e6dcc9;
-      --radius: 14px;
+      --paper: #faf8f2;
+      --white: #fffdf8;
+      --ink: #20231f;
+      --muted: #5d625c;
+      --green: #23402e;
+      --green-dark: #193021;
+      --gold: #96702a;
+      --line: #dbd4c3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      background: var(--paper);
       color: var(--ink);
-      line-height: 1.6;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
     }
-    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: var(--green); margin: 0; }
     a { color: var(--green); }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    img { display: block; max-width: 100%; height: auto; }
 
-    /* Barra de exemplo */
-    .demo-bar {
-      background: var(--green-dark);
-      color: #f2ead9;
-      font-size: 0.85rem;
+    .exemplo {
+      background: #efe9db;
+      color: #4b4f4a;
+      font-size: 0.82rem;
       text-align: center;
-      padding: 8px 16px;
-    }
-    .demo-bar a { color: #f6d58a; font-weight: 600; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(251, 247, 239, 0.95);
-      backdrop-filter: blur(8px);
+      padding: 6px 14px;
       border-bottom: 1px solid var(--line);
     }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-    .logo { font-family: Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--green); text-decoration: none; }
-    .logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 22px; }
-    .nav-links a { color: var(--muted); font-size: 0.95rem; text-decoration: none; }
-    .nav-links a:hover { color: var(--green); }
 
-    /* Hero */
-    .hero {
-      position: relative;
-      color: #fff;
-      background: var(--green-dark);
-      overflow: hidden;
-    }
-    .hero img {
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      opacity: 0.62;
-    }
-    .hero-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 0 20px;
-      background: linear-gradient(180deg, rgba(22, 58, 43, 0.25), rgba(22, 58, 43, 0.78));
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f6d58a;
-      border: 1px solid rgba(246, 213, 138, 0.6);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 16px;
-    }
-    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.1; margin-bottom: 10px; }
-    .hero p { font-size: 1.1rem; max-width: 520px; color: #f4eee0; }
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
-    .btn {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .btn-gold { background: var(--gold); color: #1c1a13; }
-    .btn-gold:hover { background: #e0ac45; }
-    .btn-light { border: 1px solid rgba(255, 255, 255, 0.75); color: #fff; }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.12); }
-
-    section { padding: 64px 0; }
-    h2 { font-size: 1.9rem; color: var(--green); margin-bottom: 8px; }
-    .lead { color: var(--muted); max-width: 600px; }
-    .center { text-align: center; }
-    .center .lead { margin: 0 auto; }
-
-    /* Sobre */
-    .about {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .about img { border-radius: var(--radius); height: 100%; max-height: 340px; width: 100%; object-fit: cover; }
-    .about p { margin-top: 14px; color: var(--muted); }
-    .about .serif-quote {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--green);
-      border-left: 3px solid var(--gold);
-      padding-left: 14px;
-      margin-top: 20px;
-    }
-
-    /* Menu */
-    .menu-section { background: #f4eddf; }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-top: 34px;
-    }
-    .menu-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-    .menu-card h3 {
-      font-size: 1.3rem;
-      color: var(--green);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
-    .menu-item { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; }
-    .menu-item .name { font-weight: 600; }
-    .menu-item .desc { display: block; font-weight: 400; font-size: 0.88rem; color: var(--muted); }
-    .menu-item .price { white-space: nowrap; color: var(--green); font-weight: 700; }
-    .menu-note { margin-top: 22px; font-size: 0.9rem; color: var(--muted); text-align: center; }
-
-    .daily {
-      background: var(--green);
-      color: #f6f0e2;
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      margin-top: 22px;
+    header { border-bottom: 1px solid var(--line); }
+    .cabecalho {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      align-items: baseline;
+      gap: 6px 20px;
+      padding: 16px 0;
     }
-    .daily h3 { color: #f6d58a; font-size: 1.25rem; }
-    .daily p { font-size: 0.95rem; color: #e9e1cd; }
-    .daily .big { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; color: #fff; }
+    .nome { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.9rem; }
+    nav a:hover { color: var(--green); text-decoration: underline; }
 
-    /* Horário e localização */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-top: 34px;
+    .foto-topo { margin-top: 24px; }
+    .foto-topo img { width: 100%; border: 1px solid var(--line); }
+
+    .abertura { padding: 24px 0 32px; }
+    .abertura h1 { font-size: clamp(1.7rem, 4.4vw, 2.3rem); line-height: 1.2; margin-bottom: 12px; max-width: 640px; }
+    .abertura p { color: var(--muted); max-width: 600px; margin: 0 0 18px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+    .acoes a { font-size: 0.95rem; }
+    .acoes .principal {
+      text-decoration: none;
+      background: var(--green);
+      color: #f7f3e8;
+      padding: 10px 18px;
+      border-radius: 2px;
     }
-    .info-card {
-      background: var(--surface);
+    .acoes .principal:hover { background: var(--green-dark); }
+
+    .bloco { border-top: 1px solid var(--line); padding: 32px 0; scroll-margin-top: 10px; }
+    .bloco h2 { font-size: 1.55rem; margin-bottom: 14px; }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .texto p, .bloco > p { margin: 0 0 12px; max-width: 600px; }
+    .texto p { color: var(--ink); }
+    .lado { margin: 0; }
+    .lado img { width: 100%; border: 1px solid var(--line); }
+
+    .nota-topo { color: var(--muted); font-size: 0.92rem; }
+    .dia {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      background: var(--white);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
+      padding: 14px 16px;
+      margin: 18px 0 26px;
     }
-    .info-card h3 { font-size: 1.2rem; color: var(--green); margin-bottom: 12px; }
-    .hours { width: 100%; border-collapse: collapse; }
-    .hours td { padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem; }
-    .hours tr:last-child td { border-bottom: none; }
-    .hours td:last-child { text-align: right; font-weight: 600; }
-    .closed { color: #9b3b2a; }
-    .info-card p { color: var(--muted); font-size: 0.95rem; }
-    .info-card p + p { margin-top: 6px; }
-    .info-card .btn { margin-top: 16px; padding: 10px 20px; font-size: 0.95rem; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-green:hover { background: var(--green-dark); }
-    .btn-outline { border: 1px solid var(--green); color: var(--green); }
-    .btn-outline:hover { background: rgba(31, 77, 58, 0.08); }
+    .dia .titulo { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; color: var(--green); }
+    .dia .detalhe { color: var(--muted); font-size: 0.92rem; flex: 1 1 220px; }
+    .dia strong { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 1.3rem; color: var(--green); white-space: nowrap; }
+
+    .menu-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .menu-colunas h3 {
+      font-size: 1.1rem;
+      padding-bottom: 6px;
+      margin: 0 0 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-colunas h3.mais { margin-top: 28px; }
+    .lista { list-style: none; margin: 0; padding: 0; }
+    .lista li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dotted #e3ddce;
+      font-size: 0.95rem;
+    }
+    .lista li:last-child { border-bottom: none; }
+    .lista .desc { display: block; font-size: 0.85rem; color: var(--muted); }
+    .lista .preco { white-space: nowrap; color: var(--green); }
+    .nota-menu { margin-top: 24px; color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: left; font-weight: normal; }
+    td { text-align: right; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    .fechado { color: #8f3626; }
+
+    .bloco .morada p { margin: 0 0 10px; }
+
+    .telefone { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; margin: 14px 0 8px; }
+    .telefone a { text-decoration: none; border-bottom: 1px solid var(--gold); }
 
     footer {
-      background: var(--green-dark);
-      color: #d9d2c0;
-      padding: 34px 0;
-      font-size: 0.9rem;
+      border-top: 1px solid var(--line);
+      padding: 20px 0 30px;
+      font-size: 0.85rem;
+      color: var(--muted);
       text-align: center;
     }
-    footer a { color: #f6d58a; }
-    footer p + p { margin-top: 8px; opacity: 0.8; }
+    footer p { margin: 4px 0; }
 
-    @media (max-width: 720px) {
-      .nav-links { gap: 14px; font-size: 0.85rem; }
-      .about { grid-template-columns: 1fr; gap: 24px; }
-      .hero img { height: 380px; }
-      section { padding: 48px 0; }
-      .daily { flex-direction: column; align-items: flex-start; }
+    @media (max-width: 700px) {
+      .cabecalho { padding: 12px 0; }
+      nav a { margin-left: 0; margin-right: 14px; }
+      .foto-topo { margin-top: 16px; }
+      .bloco { padding: 26px 0; }
+      .duas, .menu-colunas { grid-template-columns: 1fr; gap: 20px; }
+      .menu-colunas { gap: 26px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="demo-bar">
-    Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a> · restaurante, endereço e contactos fictícios
+  <div class="exemplo">
+    Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. O restaurante, a morada e os contactos são fictícios.
   </div>
 
   <header>
-    <nav class="wrap">
-      <a href="#" class="logo">Restaurante <span>Exemplo</span></a>
-      <div class="nav-links">
+    <div class="wrap cabecalho">
+      <a href="#" class="nome">Restaurante Exemplo</a>
+      <nav>
         <a href="#menu">Menu</a>
         <a href="#horario">Horário</a>
-        <a href="#localizacao">Onde estamos</a>
+        <a href="#morada">Morada</a>
         <a href="#contactos">Contactos</a>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <div class="hero">
+  <main class="wrap">
+    <div class="foto-topo">
       <img src="hero.svg" alt="Sala do restaurante com mesas postas e luzes quentes" />
-      <div class="hero-text">
-        <span class="tag">Cozinha portuguesa de bairro</span>
-        <h1>Restaurante Exemplo</h1>
-        <p>Comida caseira, peixe fresco e vinho da casa. No coração do Porto, desde 1998.</p>
-        <div class="hero-buttons">
-          <a href="#menu" class="btn btn-gold">Ver o menu</a>
-          <a href="tel:+351220000000" class="btn btn-light">Ligar: 220 000 000</a>
-        </div>
+    </div>
+
+    <div class="abertura">
+      <h1>Comida portuguesa, ao almoço e ao jantar</h1>
+      <p>Casa de bairro no Porto, aberta desde 1998. Peixe fresco, prato do dia e vinho da casa, servidos com calma.</p>
+      <div class="acoes">
+        <a class="principal" href="tel:+351220000000">Ligar: 220 000 000</a>
+        <a href="#menu">Ver o menu</a>
       </div>
     </div>
 
-    <section class="wrap">
-      <div class="about">
+    <section class="bloco" id="casa">
+      <div class="duas">
+        <div class="texto">
+          <h2>A casa</h2>
+          <p>Abrimos em 1998 e continuamos com a mesma ideia: comida portuguesa simples, feita todos os dias, com peixe que chega de manhã e legumes do mercado.</p>
+          <p>A sala senta 40 pessoas. Recebemos grupos e almoços de empresa; para isso, basta ligar com dois dias de antecedência.</p>
+        </div>
+        <figure class="lado">
+          <img src="prato.svg" alt="Bacalhau grelhado com batata a murro, azeitonas e salada" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloco" id="menu">
+      <h2>Menu</h2>
+      <p class="nota-topo">Preços com IVA incluído. O menu completo também está na sala.</p>
+
+      <div class="dia">
+        <span class="titulo">Prato do dia</span>
+        <span class="detalhe">De terça a sexta, ao almoço. Sopa, prato, bebida e café.</span>
+        <strong>9,50 €</strong>
+      </div>
+
+      <div class="menu-colunas">
         <div>
-          <h2>A nossa casa</h2>
-          <p>O Restaurante Exemplo é uma casa de bairro. Cozinhamos todos os dias com produtos do mercado e peixe que chega de manhã.</p>
-          <p>Temos sala para 40 pessoas, grupos e almoços de empresa. Fale connosco para reservar.</p>
-          <p class="serif-quote">«Aqui come-se como em casa, com o tempo que a comida pede.»</p>
+          <h3>Entradas</h3>
+          <ul class="lista">
+            <li><span>Pão, azeite e azeitonas</span><span class="preco">2,00 €</span></li>
+            <li><span>Caldo verde</span><span class="preco">3,00 €</span></li>
+            <li><span>Alheira de caça com grelos</span><span class="preco">6,50 €</span></li>
+            <li><span>Presunto e queijo curado</span><span class="preco">7,00 €</span></li>
+            <li><span>Peixinhos da horta</span><span class="preco">5,00 €</span></li>
+          </ul>
+
+          <h3 class="mais">Pratos</h3>
+          <ul class="lista">
+            <li><span>Bacalhau grelhado com batata a murro<span class="desc">Azeitonas, grelos e salada</span></span><span class="preco">14,50 €</span></li>
+            <li><span>Francesinha</span><span class="preco">12,00 €</span></li>
+            <li><span>Posta de vitela grelhada</span><span class="preco">16,50 €</span></li>
+            <li><span>Arroz de marisco</span><span class="preco">15,00 €</span></li>
+            <li><span>Frango assado no forno com arroz</span><span class="preco">11,00 €</span></li>
+            <li><span>Bacalhau à Brás</span><span class="preco">12,50 €</span></li>
+          </ul>
         </div>
-        <img src="prato.svg" alt="Bacalhau grelhado com batata a murro, azeitonas e salada" />
+
+        <div>
+          <h3>Sobremesas</h3>
+          <ul class="lista">
+            <li><span>Pudim Abade de Priscos</span><span class="preco">4,00 €</span></li>
+            <li><span>Arroz doce</span><span class="preco">3,00 €</span></li>
+            <li><span>Mousse de chocolate</span><span class="preco">3,50 €</span></li>
+            <li><span>Fruta da estação</span><span class="preco">2,50 €</span></li>
+          </ul>
+
+          <h3 class="mais">Bebidas</h3>
+          <ul class="lista">
+            <li><span>Vinho da casa (copo / garrafa)</span><span class="preco">2,50 € / 14 €</span></li>
+            <li><span>Imperial</span><span class="preco">1,50 €</span></li>
+            <li><span>Sumo natural</span><span class="preco">2,00 €</span></li>
+            <li><span>Café</span><span class="preco">1,00 €</span></li>
+          </ul>
+        </div>
       </div>
+
+      <p class="nota-menu">Tem alergias ou intolerâncias? Diga-nos antes de pedir. Há opções vegetarianas.</p>
     </section>
 
-    <section id="menu" class="menu-section">
-      <div class="wrap">
-        <h2 class="center">Menu</h2>
-        <p class="lead center">Preços com IVA incluído. Menu completo disponível na sala.</p>
-
-        <div class="daily">
-          <div>
-            <h3>Prato do dia</h3>
-            <p>De terça a sexta, ao almoço. Inclui sopa, prato, bebida e café.</p>
-          </div>
-          <div class="big">9,50 €</div>
-        </div>
-
-        <div class="menu-grid">
-          <div class="menu-card">
-            <h3>Entradas</h3>
-            <div class="menu-item"><span class="name">Pão, azeite e azeitonas</span><span class="price">2,00 €</span></div>
-            <div class="menu-item"><span class="name">Caldo verde</span><span class="price">3,00 €</span></div>
-            <div class="menu-item"><span class="name">Alheira de caça com grelos</span><span class="price">6,50 €</span></div>
-            <div class="menu-item"><span class="name">Presunto e queijo curado</span><span class="price">7,00 €</span></div>
-            <div class="menu-item"><span class="name">Peixinhos da horta</span><span class="price">5,00 €</span></div>
-          </div>
-
-          <div class="menu-card">
-            <h3>Pratos</h3>
-            <div class="menu-item"><span class="name">Bacalhau grelhado com batata a murro<span class="desc">Azeitonas, grelos e salada</span></span><span class="price">14,50 €</span></div>
-            <div class="menu-item"><span class="name">Francesinha</span><span class="price">12,00 €</span></div>
-            <div class="menu-item"><span class="name">Posta de vitela grelhada</span><span class="price">16,50 €</span></div>
-            <div class="menu-item"><span class="name">Arroz de marisco</span><span class="price">15,00 €</span></div>
-            <div class="menu-item"><span class="name">Frango assado no forno com arroz</span><span class="price">11,00 €</span></div>
-            <div class="menu-item"><span class="name">Bacalhau à Brás</span><span class="price">12,50 €</span></div>
-          </div>
-
-          <div class="menu-card">
-            <h3>Sobremesas</h3>
-            <div class="menu-item"><span class="name">Pudim Abade de Priscos</span><span class="price">4,00 €</span></div>
-            <div class="menu-item"><span class="name">Arroz doce</span><span class="price">3,00 €</span></div>
-            <div class="menu-item"><span class="name">Mousse de chocolate</span><span class="price">3,50 €</span></div>
-            <div class="menu-item"><span class="name">Fruta da estação</span><span class="price">2,50 €</span></div>
-            <h3 style="margin-top: 22px;">Bebidas</h3>
-            <div class="menu-item"><span class="name">Vinho da casa (copo / garrafa)</span><span class="price">2,50 € / 14 €</span></div>
-            <div class="menu-item"><span class="name">Imperial</span><span class="price">1,50 €</span></div>
-            <div class="menu-item"><span class="name">Sumo natural</span><span class="price">2,00 €</span></div>
-            <div class="menu-item"><span class="name">Café</span><span class="price">1,00 €</span></div>
-          </div>
-        </div>
-
-        <p class="menu-note">Tem alguma alergia ou intolerância? Diga-nos antes de pedir. Temos opções vegetarianas.</p>
-      </div>
-    </section>
-
-    <section id="horario" class="wrap">
-      <h2>Horário</h2>
-      <p class="lead">Aberto ao almoço e ao jantar. Encerramos à segunda-feira.</p>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Quando estamos abertos</h3>
-          <table class="hours">
-            <tr><td>Terça a sábado</td><td>12h00 – 15h00<br />19h00 – 22h30</td></tr>
-            <tr><td>Domingo</td><td>12h00 – 15h30</td></tr>
-            <tr><td>Segunda-feira</td><td class="closed">Encerrado</td></tr>
+    <section class="bloco" id="horario">
+      <div class="duas">
+        <div>
+          <h2>Horário</h2>
+          <table>
+            <tr><th scope="row">Terça a sábado</th><td>12h00 – 15h00<br />19h00 – 22h30</td></tr>
+            <tr><th scope="row">Domingo</th><td>12h00 – 15h30</td></tr>
+            <tr><th scope="row">Segunda-feira</th><td class="fechado">Encerrado</td></tr>
           </table>
         </div>
-        <div class="info-card">
-          <h3>Reservas</h3>
-          <p>Reserve por telefone ou por email. Para grupos com mais de 8 pessoas, avise-nos com dois dias de antecedência.</p>
-          <p><strong>Telefone:</strong> 220 000 000</p>
-          <p><strong>Email:</strong> geral@restaurante-exemplo.pt</p>
-          <a href="tel:+351220000000" class="btn btn-green">Ligar para reservar</a>
+        <div id="morada" class="morada">
+          <h2>Onde estamos</h2>
+          <p>Rua do Exemplo, 12<br />4000-000 Porto</p>
+          <p>Estacionamento na rua. Entrada com degraus.</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
         </div>
       </div>
     </section>
 
-    <section id="localizacao" class="menu-section">
-      <div class="wrap">
-        <h2>Onde estamos</h2>
-        <p class="lead">No centro do Porto, a poucos minutos a pé do Metro.</p>
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Morada</h3>
-            <p>Rua do Exemplo, 12<br />4000-000 Porto</p>
-            <p>Estacionamento na rua. Entrada com degraus.</p>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener" class="btn btn-outline">Abrir no Google Maps</a>
-          </div>
-          <div class="info-card" id="contactos">
-            <h3>Contactos</h3>
-            <p><strong>Telefone:</strong> 220 000 000</p>
-            <p><strong>Email:</strong> geral@restaurante-exemplo.pt</p>
-            <p><strong>Facebook:</strong> /restauranteexemplo</p>
-            <a href="mailto:geral@restaurante-exemplo.pt" class="btn btn-green">Enviar email</a>
-          </div>
-        </div>
-      </div>
+    <section class="bloco" id="contactos">
+      <h2>Reservas e contactos</h2>
+      <p>Reserve por telefone ou email. Para grupos com mais de 8 pessoas, avise-nos com dois dias de antecedência.</p>
+      <p class="telefone"><a href="tel:+351220000000">220 000 000</a></p>
+      <p><a href="mailto:geral@restaurante-exemplo.pt">geral@restaurante-exemplo.pt</a><br />Facebook: /restauranteexemplo</p>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>Restaurante Exemplo — Cozinha portuguesa de bairro, Porto.</p>
-      <p>Página de exemplo criada pela <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.</p>
+      <p>Restaurante Exemplo, Porto</p>
+      <p>Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.</p>
     </div>
   </footer>
 
