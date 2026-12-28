@@ -76,7 +76,10 @@
     }
     .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.95rem; }
-    .price { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+    .price { font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: 8px 0 2px; }
+    .price-alt { font-size: 0.95rem; color: var(--text); margin-bottom: 10px; }
+    .price-tag { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-top: 6px; }
+    .nota { color: var(--muted); font-size: 0.9rem; margin-top: 24px; max-width: 640px; }
 
     /* Exemplos: miniaturas desenhadas em CSS, sem imagens */
     .thumb {
@@ -198,6 +201,7 @@
           </div>
           <h3>Restaurante</h3>
           <p>Página com menu, fotos, localização e horário.</p>
+          <p class="price-tag">desde 80 € ou 12 €/mês</p>
           <p style="margin-top: 12px;"><a href="restaurante/">Ver página de exemplo →</a></p>
         </div>
         <div class="card">
@@ -209,6 +213,7 @@
           </div>
           <h3>Salão de beleza</h3>
           <p>Serviços, preços e forma de marcação.</p>
+          <p class="price-tag">desde 80 € ou 12 €/mês</p>
         </div>
         <div class="card">
           <div class="thumb thumb-3">
@@ -219,30 +224,38 @@
           </div>
           <h3>Prestador de serviços</h3>
           <p>Apresentação do trabalho, zona onde trabalha e contactos.</p>
+          <p class="price-tag">desde 80 € ou 12 €/mês</p>
         </div>
       </div>
     </section>
 
     <section id="precos" class="wrap">
       <h2>Preços</h2>
-      <p class="lead">Valores de partida. O valor final depende do que precisas.</p>
+      <p class="lead">Valores de partida. O valor final depende do que precisas. Podes pagar uma vez ou por mês.</p>
       <div class="grid">
         <div class="card">
           <h3>Página única</h3>
           <p class="price">desde 80 €</p>
+          <p class="price-alt">ou 12 € por mês, sem pagamento inicial</p>
           <p>Uma página, formulário de contacto, versão para telemóvel.</p>
         </div>
         <div class="card">
           <h3>Site até 4 páginas</h3>
           <p class="price">desde 150 €</p>
+          <p class="price-alt">ou 20 € por mês, sem pagamento inicial</p>
           <p>Mais páginas, menu, contacto e textos revistos.</p>
         </div>
         <div class="card">
           <h3>Arranjo de site</h3>
           <p class="price">desde 40 €</p>
+          <p class="price-alt">pagamento único</p>
           <p>Melhorias de velocidade, telemóvel e erros.</p>
         </div>
       </div>
+      <p class="nota">
+        No pagamento por mês, o alojamento e as pequenas alterações estão incluídos. Podes cancelar quando quiseres.
+        No pagamento único, o site fica teu.
+      </p>
     </section>
 
     <section id="contacto" class="wrap">
