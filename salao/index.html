@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salão Exemplo — Porto</title>
+  <meta name="description" content="Salão de beleza no Porto. Corte, cor, unhas e tratamentos. Serviços, preços, horário, localização e marcações. Página de exemplo da WebSimples." />
+  <style>
+    :root {
+      --paper: #faf8f2;
+      --white: #fffdf8;
+      --ink: #20231f;
+      --muted: #5d625c;
+      --green: #23402e;
+      --green-dark: #193021;
+      --gold: #96702a;
+      --line: #dbd4c3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: var(--green); margin: 0; }
+    a { color: var(--green); }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .exemplo {
+      background: #efe9db;
+      color: #4b4f4a;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    header { border-bottom: 1px solid var(--line); }
+    .cabecalho {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 20px;
+      padding: 16px 0;
+    }
+    .nome { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.9rem; }
+    nav a:hover { color: var(--green); text-decoration: underline; }
+
+    .foto-topo { margin-top: 24px; }
+    .foto-topo img { width: 100%; border: 1px solid var(--line); }
+
+    .abertura { padding: 24px 0 32px; }
+    .abertura h1 { font-size: clamp(1.7rem, 4.4vw, 2.3rem); line-height: 1.2; margin-bottom: 12px; max-width: 640px; }
+    .abertura p { color: var(--muted); max-width: 600px; margin: 0 0 18px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+    .acoes a { font-size: 0.95rem; }
+    .acoes .principal {
+      text-decoration: none;
+      background: var(--green);
+      color: #f7f3e8;
+      padding: 10px 18px;
+      border-radius: 2px;
+    }
+    .acoes .principal:hover { background: var(--green-dark); }
+
+    .bloco { border-top: 1px solid var(--line); padding: 32px 0; scroll-margin-top: 10px; }
+    .bloco h2 { font-size: 1.55rem; margin-bottom: 14px; }
+    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .texto p, .bloco > p { margin: 0 0 12px; max-width: 600px; }
+    .texto p { color: var(--ink); }
+    .lado { margin: 0; }
+    .lado img { width: 100%; border: 1px solid var(--line); }
+
+    .nota-topo { color: var(--muted); font-size: 0.92rem; }
+    .destaque {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      margin: 18px 0 26px;
+    }
+    .destaque .titulo { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; color: var(--green); }
+    .destaque .detalhe { color: var(--muted); font-size: 0.92rem; flex: 1 1 220px; }
+    .destaque strong { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 1.3rem; color: var(--green); white-space: nowrap; }
+
+    .menu-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .menu-colunas h3 {
+      font-size: 1.1rem;
+      padding-bottom: 6px;
+      margin: 0 0 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-colunas h3.mais { margin-top: 28px; }
+    .lista { list-style: none; margin: 0; padding: 0; }
+    .lista li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px dotted #e3ddce;
+      font-size: 0.95rem;
+    }
+    .lista li:last-child { border-bottom: none; }
+    .lista .desc { display: block; font-size: 0.85rem; color: var(--muted); }
+    .lista .preco { white-space: nowrap; color: var(--green); }
+    .nota-menu { margin-top: 24px; color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: left; font-weight: normal; }
+    td { text-align: right; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    .fechado { color: #8f3626; }
+
+    .bloco .morada p { margin: 0 0 10px; }
+
+    .telefone { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; margin: 14px 0 8px; }
+    .telefone a { text-decoration: none; border-bottom: 1px solid var(--gold); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 30px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 700px) {
+      .cabecalho { padding: 12px 0; }
+      nav a { margin-left: 0; margin-right: 14px; }
+      .foto-topo { margin-top: 16px; }
+      .bloco { padding: 26px 0; }
+      .duas, .menu-colunas { grid-template-columns: 1fr; gap: 20px; }
+      .menu-colunas { gap: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="exemplo">
+    Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. O salão, a morada e os contactos são fictícios.
+  </div>
+
+  <header>
+    <div class="wrap cabecalho">
+      <a href="#" class="nome">Salão Exemplo</a>
+      <nav>
+        <a href="#servicos">Serviços</a>
+        <a href="#precos">Preços</a>
+        <a href="#horario">Horário</a>
+        <a href="#morada">Morada</a>
+        <a href="#marcacoes">Marcações</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="foto-topo">
+      <img src="hero.svg" alt="Sala do salão com espelhos em arco, cadeiras e luzes quentes" />
+    </div>
+
+    <div class="abertura">
+      <h1>Cabelo e unhas, com calma e atenção</h1>
+      <p>Salão de bairro no Porto. Corte, cor, brushing, manicure e tratamentos, por marcação. Atendemos homens e mulheres.</p>
+      <div class="acoes">
+        <a class="principal" href="tel:+351220000000">Ligar: 220 000 000</a>
+        <a href="#precos">Ver serviços e preços</a>
+      </div>
+    </div>
+
+    <section class="bloco" id="casa">
+      <div class="duas">
+        <div class="texto">
+          <h2>O salão</h2>
+          <p>Somos uma equipa pequena e trabalhamos com hora marcada. Assim não tens de esperar e cada pessoa tem o tempo que o trabalho pede.</p>
+          <p>Usamos produtos de marcas de confiança e dizemos sempre o preço antes de começar. Para colorações e tratamentos, fazemos primeiro uma avaliação do cabelo.</p>
+        </div>
+        <figure class="lado">
+          <img src="detalhe.svg" alt="Bancada do salão com espelho redondo, frascos de produtos e uma toalha dobrada" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="bloco" id="servicos">
+      <h2>Serviços</h2>
+      <p class="nota-topo">Preços com IVA incluído. O valor final pode mudar conforme o cabelo e o trabalho; confirmamos na marcação.</p>
+
+      <div class="menu-colunas" style="margin-top: 22px;">
+        <div>
+          <h3>Cabelo</h3>
+          <ul class="lista">
+            <li><span>Corte de homem<span class="desc">Lavagem e acabamento incluídos</span></span><span class="preco">14,00 €</span></li>
+            <li><span>Corte de mulher<span class="desc">Lavagem, corte e brushing</span></span><span class="preco">22,00 €</span></li>
+            <li><span>Brushing</span><span class="preco">14,00 €</span></li>
+            <li><span>Coloração<span class="desc">Cor única, com avaliação do cabelo</span></span><span class="preco">desde 35,00 €</span></li>
+            <li><span>Madeixas ou balayage</span><span class="preco">desde 50,00 €</span></li>
+            <li><span>Hidratação ou reconstrução</span><span class="preco">desde 18,00 €</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Unhas e rosto</h3>
+          <ul class="lista">
+            <li><span>Manicure<span class="desc">Com verniz normal</span></span><span class="preco">15,00 €</span></li>
+            <li><span>Verniz em gel</span><span class="preco">25,00 €</span></li>
+            <li><span>Pedicura</span><span class="preco">20,00 €</span></li>
+            <li><span>Design de sobrancelhas</span><span class="preco">8,00 €</span></li>
+            <li><span>Depilação de buço ou linha</span><span class="preco">6,00 €</span></li>
+            <li><span>Limpeza de pele</span><span class="preco">30,00 €</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="nota-menu">Para casamentos, grupos ou outras pessoas no mesmo dia, ligue com antecedência e combinamos a hora.</p>
+    </section>
+
+    <section class="bloco" id="precos">
+      <div class="destaque">
+        <span class="titulo">Cartão de cliente</span>
+        <span class="detalhe">No 10.º corte, o corte seguinte é grátis.</span>
+        <strong>Grátis</strong>
+      </div>
+      <div class="duas">
+        <div>
+          <h2>Horário</h2>
+          <table>
+            <tr><th scope="row">Terça a sexta-feira</th><td>9h30 – 19h00</td></tr>
+            <tr><th scope="row">Sábado</th><td>9h00 – 18h00</td></tr>
+            <tr><th scope="row">Domingo e segunda-feira</th><td class="fechado">Encerrado</td></tr>
+          </table>
+        </div>
+        <div id="horario" class="morada">
+          <h2>Onde estamos</h2>
+          <p>Rua do Exemplo, 12<br />4000-000 Porto</p>
+          <p>Autocarro à porta. Estacionamento na rua.</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="morada">
+      <h2>Como chegar</h2>
+      <p>Estamos na zona do Bonfim, perto do Metro. Se vieres de carro, há estacionamento na rua.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+    </section>
+
+    <section class="bloco" id="marcacoes">
+      <h2>Marcações e contactos</h2>
+      <p>Marcação por telefone ou WhatsApp. Se não puderes aparecer, avisa-nos com 24 horas de antecedência.</p>
+      <p class="telefone"><a href="tel:+351220000000">220 000 000</a></p>
+      <p><a href="mailto:geral@salao-exemplo.pt">geral@salao-exemplo.pt</a><br />WhatsApp: 910 000 000<br />Facebook: /salaoexemplo</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Salão Exemplo, Porto</p>
+      <p>Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
