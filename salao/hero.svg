@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sala de salão com espelhos em arco, cadeiras e luzes quentes">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a4d3d"/>
+      <stop offset="1" stop-color="#142c23"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14241d"/>
+      <stop offset="1" stop-color="#0a1511"/>
+    </linearGradient>
+    <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ee"/>
+      <stop offset="0.5" stop-color="#cddcd2"/>
+      <stop offset="1" stop-color="#a8bfb2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9b060"/>
+      <stop offset="1" stop-color="#96702a"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#d3c6a8"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a6238"/>
+      <stop offset="1" stop-color="#5c3f22"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe2a0" stop-opacity="0.65"/>
+      <stop offset="0.45" stop-color="#f5c66a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f5c66a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="75%">
+      <stop offset="0.55" stop-color="#08130f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#08130f" stop-opacity="0.6"/>
+    </radialGradient>
+    <g id="espelho">
+      <path d="M-140,264 L-140,140 Q-140,44 0,44 Q140,44 140,140 L140,264 Z" fill="url(#gold)"/>
+      <path d="M-126,258 L-126,140 Q-126,58 0,58 Q126,58 126,140 L126,258 Z" fill="url(#mirror)"/>
+      <path d="M-96,72 Q-40,64 10,64 L-60,254 L-112,254 Z" fill="#ffffff" opacity="0.22"/>
+      <path d="M20,64 Q60,68 86,80 L22,254 L-20,254 Z" fill="#ffffff" opacity="0.12"/>
+    </g>
+    <g id="cadeira">
+      <ellipse cx="0" cy="402" rx="66" ry="8" fill="#07100c" opacity="0.55"/>
+      <rect x="-6" y="348" width="12" height="50" fill="url(#gold)"/>
+      <rect x="-58" y="392" width="116" height="10" rx="5" fill="url(#gold)"/>
+      <rect x="-54" y="234" width="108" height="102" rx="30" fill="url(#cloth)" stroke="#b08a44" stroke-width="3"/>
+      <rect x="-38" y="252" width="76" height="66" rx="20" fill="#c9b48a" opacity="0.45"/>
+      <rect x="-64" y="330" width="128" height="22" rx="9" fill="url(#cloth)" stroke="#b08a44" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- Parede e chão -->
+  <rect width="1200" height="330" fill="url(#wall)"/>
+  <g stroke="#3a6652" stroke-width="2" opacity="0.35">
+    <line x1="0" y1="20" x2="0" y2="330"/>
+    <line x1="150" y1="0" x2="150" y2="330"/>
+    <line x1="300" y1="0" x2="300" y2="330"/>
+    <line x1="450" y1="0" x2="450" y2="330"/>
+    <line x1="750" y1="0" x2="750" y2="330"/>
+    <line x1="900" y1="0" x2="900" y2="330"/>
+    <line x1="1050" y1="0" x2="1050" y2="330"/>
+    <line x1="1200" y1="20" x2="1200" y2="330"/>
+  </g>
+  <rect y="326" width="1200" height="94" fill="url(#floor)"/>
+  <rect y="326" width="1200" height="3" fill="#3e6a56" opacity="0.5"/>
+
+  <!-- Espelhos -->
+  <g>
+    <use href="#espelho" x="200" y="0"/>
+    <use href="#espelho" x="600" y="0"/>
+    <use href="#espelho" x="1000" y="0"/>
+  </g>
+
+  <!-- Luzes suspensas -->
+  <g>
+    <circle cx="200" cy="70" r="150" fill="url(#glow)"/>
+    <circle cx="600" cy="70" r="160" fill="url(#glow)"/>
+    <circle cx="1000" cy="70" r="150" fill="url(#glow)"/>
+    <g stroke="#0c1913" stroke-width="3">
+      <line x1="200" y1="0" x2="200" y2="34"/>
+      <line x1="600" y1="0" x2="600" y2="28"/>
+      <line x1="1000" y1="0" x2="1000" y2="34"/>
+    </g>
+    <g fill="#ffe7b0">
+      <circle cx="200" cy="40" r="12"/>
+      <circle cx="600" cy="34" r="14"/>
+      <circle cx="1000" cy="40" r="12"/>
+    </g>
+    <g fill="url(#gold)">
+      <rect x="186" y="16" width="28" height="10" rx="3"/>
+      <rect x="584" y="10" width="32" height="11" rx="3"/>
+      <rect x="986" y="16" width="28" height="10" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Bancada com produtos -->
+  <g>
+    <rect x="40" y="280" width="1120" height="18" rx="3" fill="url(#wood)"/>
+    <rect x="40" y="298" width="1120" height="32" fill="#4b331b"/>
+    <g stroke="#2f2010" stroke-width="2" opacity="0.6">
+      <line x1="200" y1="298" x2="200" y2="330"/>
+      <line x1="450" y1="298" x2="450" y2="330"/>
+      <line x1="750" y1="298" x2="750" y2="330"/>
+      <line x1="1000" y1="298" x2="1000" y2="330"/>
+    </g>
+    <!-- frascos -->
+    <g>
+      <rect x="72" y="236" width="26" height="44" rx="5" fill="#e9dcc4"/>
+      <rect x="78" y="226" width="14" height="10" rx="2" fill="url(#gold)"/>
+      <rect x="104" y="244" width="22" height="36" rx="4" fill="#3e6a56"/>
+      <rect x="110" y="234" width="10" height="10" rx="2" fill="#e9dcc4"/>
+      <rect x="388" y="246" width="24" height="34" rx="4" fill="#b88b3e"/>
+      <rect x="394" y="236" width="12" height="10" rx="2" fill="#e9dcc4"/>
+      <rect x="418" y="250" width="20" height="30" rx="4" fill="#8f3626"/>
+      <rect x="422" y="240" width="12" height="10" rx="2" fill="url(#gold)"/>
+      <rect x="760" y="242" width="24" height="38" rx="4" fill="#e9dcc4"/>
+      <rect x="766" y="232" width="12" height="10" rx="2" fill="url(#gold)"/>
+      <rect x="790" y="250" width="22" height="30" rx="4" fill="#2f5a49"/>
+      <rect x="796" y="240" width="10" height="10" rx="2" fill="#e9dcc4"/>
+      <rect x="1082" y="238" width="26" height="42" rx="5" fill="#d9cbb0"/>
+      <rect x="1088" y="228" width="14" height="10" rx="2" fill="#3e6a56"/>
+      <rect x="1112" y="248" width="20" height="32" rx="4" fill="#8a6238"/>
+      <rect x="1116" y="240" width="12" height="8" rx="2" fill="#e9dcc4"/>
+    </g>
+  </g>
+
+  <!-- Cadeiras -->
+  <use href="#cadeira" x="200" y="0"/>
+  <use href="#cadeira" x="600" y="0"/>
+  <use href="#cadeira" x="1000" y="0"/>
+
+  <!-- Planta ao canto -->
+  <g>
+    <path d="M28 410 L36 340 L68 340 L76 410 Z" fill="#3d2a18"/>
+    <rect x="32" y="334" width="40" height="10" rx="3" fill="#4b331b"/>
+    <g fill="#4f8a3d">
+      <path d="M52 336 Q18 300 26 250 Q52 284 52 336 Z"/>
+      <path d="M52 336 Q88 296 82 244 Q54 282 52 336 Z"/>
+      <path d="M52 336 Q46 270 60 214 Q76 274 52 336 Z" fill="#6aa64a"/>
+      <path d="M52 336 Q8 330 4 302 Q34 304 52 336 Z" fill="#3f7a35"/>
+    </g>
+  </g>
+
+  <rect width="1200" height="420" fill="url(#vignette)"/>
+</svg>
