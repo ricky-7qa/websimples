@@ -3,280 +3,766 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Restaurante Exemplo — Porto</title>
-  <meta name="description" content="Cozinha portuguesa no Porto. Menu, horário, localização e contactos. Página de exemplo da WebSimples." />
+  <title>Restaurante Exemplo — Cozinha portuguesa no Porto</title>
+  <meta name="description" content="Casa de bairro no Porto, aberta desde 1998. Peixe fresco, prato do dia e vinho da casa. Veja o menu, o horário, a morada e faça a sua reserva." />
+  <meta name="theme-color" content="#23402e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Restaurante Exemplo — Cozinha portuguesa no Porto" />
+  <meta property="og:description" content="Casa de bairro no Porto, aberta desde 1998. Menu, horário, morada e reservas." />
+  <meta property="og:locale" content="pt_PT" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323402e'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23f3ead8'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="hero.svg" />
   <style>
     :root {
       --paper: #faf8f2;
-      --white: #fffdf8;
+      --surface: #fffdf8;
       --ink: #20231f;
       --muted: #5d625c;
       --green: #23402e;
       --green-dark: #193021;
+      --green-soft: #edf1ea;
       --gold: #96702a;
-      --line: #dbd4c3;
+      --gold-ink: #7a5a1e;
+      --gold-soft: #f3ead8;
+      --line: #e2dccb;
+      --line-soft: #ece6d8;
+      --danger: #8f3626;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px -24px rgba(25, 48, 33, 0.35);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --wrap: 1120px;
+      --header-h: 72px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: var(--green); margin: 0; }
-    a { color: var(--green); }
-    img { display: block; max-width: 100%; height: auto; }
 
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--green); margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--green-dark); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    ::selection { background: var(--gold-soft); color: var(--ink); }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    .saltar {
+      position: absolute; left: 16px; top: -60px;
+      background: var(--green); color: #f7f3e8;
+      padding: 10px 16px; border-radius: 8px; z-index: 100;
+      text-decoration: none; font-size: 0.9rem;
+      transition: top 0.15s ease;
+    }
+    .saltar:focus { top: 12px; color: #f7f3e8; }
+
+    .olho {
+      font-family: var(--sans);
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-ink);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .olho::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.7; }
+    .olho.claro { color: #e6c98a; }
+
+    /* ---------- Banner de exemplo ---------- */
     .exemplo {
       background: #efe9db;
       color: #4b4f4a;
       font-size: 0.82rem;
       text-align: center;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-bottom: 1px solid var(--line);
     }
+    .exemplo a { color: var(--green); }
 
-    header { border-bottom: 1px solid var(--line); }
+    /* ---------- Cabeçalho ---------- */
     .cabecalho {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px 20px;
-      padding: 16px 0;
-    }
-    .nome { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; text-decoration: none; }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.9rem; }
-    nav a:hover { color: var(--green); text-decoration: underline; }
-
-    .foto-topo { margin-top: 24px; }
-    .foto-topo img { width: 100%; border: 1px solid var(--line); }
-
-    .abertura { padding: 24px 0 32px; }
-    .abertura h1 { font-size: clamp(1.7rem, 4.4vw, 2.3rem); line-height: 1.2; margin-bottom: 12px; max-width: 640px; }
-    .abertura p { color: var(--muted); max-width: 600px; margin: 0 0 18px; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-    .acoes a { font-size: 0.95rem; }
-    .acoes .principal {
-      text-decoration: none;
-      background: var(--green);
-      color: #f7f3e8;
-      padding: 10px 18px;
-      border-radius: 2px;
-    }
-    .acoes .principal:hover { background: var(--green-dark); }
-
-    .bloco { border-top: 1px solid var(--line); padding: 32px 0; scroll-margin-top: 10px; }
-    .bloco h2 { font-size: 1.55rem; margin-bottom: 14px; }
-    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-    .texto p, .bloco > p { margin: 0 0 12px; max-width: 600px; }
-    .texto p { color: var(--ink); }
-    .lado { margin: 0; }
-    .lado img { width: 100%; border: 1px solid var(--line); }
-
-    .nota-topo { color: var(--muted); font-size: 0.92rem; }
-    .dia {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 14px 16px;
-      margin: 18px 0 26px;
-    }
-    .dia .titulo { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; color: var(--green); }
-    .dia .detalhe { color: var(--muted); font-size: 0.92rem; flex: 1 1 220px; }
-    .dia strong { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 1.3rem; color: var(--green); white-space: nowrap; }
-
-    .menu-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    .menu-colunas h3 {
-      font-size: 1.1rem;
-      padding-bottom: 6px;
-      margin: 0 0 4px;
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.2s ease;
     }
-    .menu-colunas h3.mais { margin-top: 28px; }
-    .lista { list-style: none; margin: 0; padding: 0; }
-    .lista li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px dotted #e3ddce;
-      font-size: 0.95rem;
+    .cabecalho.fixo { box-shadow: 0 8px 24px -18px rgba(25, 48, 33, 0.5); }
+    .cabecalho-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: var(--header-h);
     }
-    .lista li:last-child { border-bottom: none; }
-    .lista .desc { display: block; font-size: 0.85rem; color: var(--muted); }
-    .lista .preco { white-space: nowrap; color: var(--green); }
-    .nota-menu { margin-top: 24px; color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+    .marca { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; padding: 6px 0; }
+    .marca-nome { font-family: var(--serif); font-size: 1.35rem; color: var(--green); }
+    .marca-sub { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { text-align: left; font-weight: normal; }
-    td { text-align: right; }
-    tr:last-child th, tr:last-child td { border-bottom: none; }
-    .fechado { color: #8f3626; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover { color: var(--green); border-bottom-color: var(--gold); }
 
-    .bloco .morada p { margin: 0 0 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--sans); font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn svg { flex: none; }
+    .btn-principal { background: var(--green); color: #f7f3e8; }
+    .btn-principal:hover { background: var(--green-dark); color: #fffdf8; }
+    .btn-secundario { background: transparent; color: var(--green); border-color: #c9c1ae; }
+    .btn-secundario:hover { background: var(--surface); border-color: var(--green); color: var(--green-dark); }
+    .btn-pequeno { min-height: 42px; padding: 9px 16px; font-size: 0.9rem; }
+    .btn-claro { background: #f4ecd9; color: var(--green-dark); }
+    .btn-claro:hover { background: #fffdf8; color: var(--green-dark); }
+    .btn-contorno-claro { background: transparent; color: #f4ecd9; border-color: rgba(244, 236, 217, 0.45); }
+    .btn-contorno-claro:hover { background: rgba(244, 236, 217, 0.12); color: #fffdf8; border-color: #f4ecd9; }
 
-    .telefone { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; margin: 14px 0 8px; }
-    .telefone a { text-decoration: none; border-bottom: 1px solid var(--gold); }
+    .menu-btn {
+      display: none;
+      width: 46px; height: 46px;
+      align-items: center; justify-content: center;
+      background: transparent; color: var(--green);
+      border: 1px solid #c9c1ae; border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .menu-btn:hover { background: var(--surface); }
+    .menu-btn .icone-fechar { display: none; }
+    .menu-btn[aria-expanded="true"] .icone-abrir { display: none; }
+    .menu-btn[aria-expanded="true"] .icone-fechar { display: block; }
 
-    footer {
+    .menu-movel {
       border-top: 1px solid var(--line);
-      padding: 20px 0 30px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
+      background: var(--paper);
+      padding: 8px 24px 22px;
     }
-    footer p { margin: 4px 0; }
+    .menu-movel a.menu-link {
+      display: block; padding: 13px 2px;
+      border-bottom: 1px solid var(--line-soft);
+      text-decoration: none; color: var(--ink); font-size: 1rem;
+    }
+    .menu-movel a.menu-link:hover { color: var(--green); }
+    .menu-movel .btn { margin-top: 16px; width: 100%; }
 
-    @media (max-width: 700px) {
-      .cabecalho { padding: 12px 0; }
-      nav a { margin-left: 0; margin-right: 14px; }
-      .foto-topo { margin-top: 16px; }
-      .bloco { padding: 26px 0; }
-      .duas, .menu-colunas { grid-template-columns: 1fr; gap: 20px; }
-      .menu-colunas { gap: 26px; }
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.05rem);
+      line-height: 1.08;
+    }
+    .hero h1 em { display: block; font-style: italic; color: var(--gold); }
+    .hero-texto { margin-top: 20px; max-width: 46ch; color: var(--muted); font-size: 1.08rem; }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-factos {
+      display: flex; flex-wrap: wrap; gap: 10px 26px;
+      margin-top: 34px; padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .hero-factos li { display: flex; align-items: center; gap: 8px; }
+    .hero-factos svg { color: var(--gold); flex: none; }
+    .hero-figura { position: relative; margin: 0; }
+    .hero-figura .moldura {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--green-dark);
+    }
+    .hero-figura img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+    .selo {
+      position: absolute; left: -14px; bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 12px;
+      max-width: 290px;
+    }
+    .selo-icone {
+      width: 38px; height: 38px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 10px; background: var(--green-soft); color: var(--green);
+    }
+    .selo strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--green); line-height: 1.2; white-space: nowrap; }
+    .selo span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ---------- Secções ---------- */
+    .secao { padding: 80px 0; }
+    .secao-clara { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .secao-dia { padding-bottom: 0; }
+    .secao-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px; }
+    .secao-cabeca h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+    .secao-nota { color: var(--muted); font-size: 0.92rem; max-width: 38ch; }
+
+    /* A casa */
+    .casa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .casa-texto h2 { font-size: clamp(1.75rem, 2.6vw, 2.15rem); margin-bottom: 18px; }
+    .casa-texto p { color: var(--muted); margin-bottom: 14px; max-width: 52ch; font-size: 1.03rem; }
+    .casa-lista { margin-top: 24px; display: grid; gap: 12px; }
+    .casa-lista li { display: flex; align-items: center; gap: 12px; font-size: 0.97rem; }
+    .casa-lista .marca-ok {
+      width: 24px; height: 24px; flex: none; border-radius: 50%;
+      background: var(--green-soft); color: var(--green);
+      display: grid; place-items: center;
+    }
+    .casa-figura { margin: 0; }
+    .casa-figura .moldura { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .casa-figura img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .casa-figura figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .casa-figura figcaption::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
+
+    /* Prato do dia */
+    .destaque {
+      position: relative; overflow: hidden;
+      background: var(--green);
+      color: #f4ecd9;
+      border-radius: 22px;
+      padding: 40px 44px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px;
+    }
+    .destaque::after {
+      content: ""; position: absolute; right: -90px; top: -110px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 201, 138, 0.22), rgba(230, 201, 138, 0) 68%);
+      pointer-events: none;
+    }
+    .destaque h2 { color: #fffdf8; font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .destaque p { color: rgba(244, 236, 217, 0.82); max-width: 44ch; }
+    .destaque .olho { margin-bottom: 10px; }
+    .destaque-preco { display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
+    .destaque-preco strong { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5vw, 3.4rem); color: #fffdf8; line-height: 1; }
+    .destaque-preco span { font-size: 0.82rem; color: #e6c98a; margin-top: 8px; letter-spacing: 0.04em; }
+
+    /* Menu */
+    .menu-grelha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+    .carta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .carta h3 {
+      font-size: 1.35rem; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    }
+    .carta h3 small { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); white-space: nowrap; }
+    .item {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px dotted #ddd5c3;
+    }
+    .item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .item-nome { font-size: 0.98rem; color: var(--ink); }
+    .item-desc { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 1px; }
+    .item-preco { white-space: nowrap; font-size: 0.95rem; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .aviso {
+      margin-top: 26px; display: flex; align-items: flex-start; gap: 12px;
+      background: var(--gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.93rem; color: #4c4030;
+      max-width: 760px;
+    }
+    .aviso svg { flex: none; color: var(--gold-ink); margin-top: 2px; }
+
+    /* Horário e morada */
+    .info-grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .info-carta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex; flex-direction: column;
+    }
+    .info-carta h2 { font-size: clamp(1.55rem, 2.4vw, 1.9rem); margin-bottom: 18px; }
+    .horas { width: 100%; border-collapse: collapse; }
+    .horas th, .horas td { padding: 13px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; text-align: left; font-weight: 400; }
+    .horas th { font-size: 0.96rem; color: var(--ink); }
+    .horas td { text-align: right; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .horas tr:last-child th, .horas tr:last-child td { border-bottom: none; }
+    .horas tr.hoje th, .horas tr.hoje td { color: var(--green-dark); }
+    .marca-hoje {
+      display: inline-block; margin-left: 8px; padding: 2px 8px;
+      background: var(--green-soft); color: var(--green);
+      border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px;
+    }
+    .fechado { color: var(--danger) !important; }
+    .morada-endereco { font-style: normal; font-family: var(--serif); font-size: 1.35rem; color: var(--green); line-height: 1.35; margin-bottom: 14px; }
+    .info-carta .texto { color: var(--muted); margin-bottom: 10px; max-width: 40ch; }
+    .info-carta .btn { margin-top: auto; align-self: flex-start; }
+    .info-carta .btn-espaco { margin-top: 22px; }
+
+    /* Reservas */
+    .reservas {
+      background: var(--green);
+      color: #f4ecd9;
+      border-radius: 22px;
+      padding: 48px;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px 56px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .reservas::after {
+      content: ""; position: absolute; left: -120px; bottom: -160px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 201, 138, 0.18), rgba(230, 201, 138, 0) 68%);
+      pointer-events: none;
+    }
+    .reservas-texto { position: relative; z-index: 1; }
+    .reservas h2 { color: #fffdf8; font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-bottom: 14px; }
+    .reservas-texto p { color: rgba(244, 236, 217, 0.82); max-width: 46ch; }
+    .reservas-acoes { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+    .telefone { font-family: var(--serif); font-size: clamp(2.1rem, 3.6vw, 2.8rem); color: #fffdf8; text-decoration: none; border-bottom: 1px solid rgba(230, 201, 138, 0.6); line-height: 1.15; }
+    .telefone:hover { color: #fffdf8; border-bottom-color: #fffdf8; }
+    .reservas-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .reservas-contactos { margin-top: 18px; font-size: 0.9rem; color: rgba(244, 236, 217, 0.78); line-height: 1.7; }
+    .reservas-contactos a { color: #f4ecd9; text-decoration-color: rgba(244, 236, 217, 0.5); }
+    .reservas-contactos a:hover { color: #fffdf8; }
+
+    /* ---------- Rodapé ---------- */
+    .rodape { padding: 44px 0 34px; color: var(--muted); font-size: 0.88rem; }
+    .rodape-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .rodape-marca { font-family: var(--serif); font-size: 1.3rem; color: var(--green); display: block; margin-bottom: 6px; text-decoration: none; }
+    .rodape-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .rodape-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .rodape-links a:hover { color: var(--green); text-decoration: underline; }
+    .rodape-nota { margin-top: 18px; max-width: 70ch; line-height: 1.65; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 960px) {
+      .hero { padding: 40px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-figura img { aspect-ratio: 16 / 9; }
+      .selo { left: 16px; bottom: 16px; }
+      .casa-grid { grid-template-columns: 1fr; gap: 36px; }
+      .casa-figura { order: -1; }
+      .casa-figura img { aspect-ratio: 16 / 10; }
+      .reservas { grid-template-columns: 1fr; padding: 40px 36px; }
+      .info-grelha { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      :root { --header-h: 64px; }
+      .nav-links, .nav .btn-header { display: none; }
+      .menu-btn { display: inline-flex; }
+      .marca-sub { display: none; }
+      .marca-nome { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }
+      .secao { padding: 58px 0; }
+      .menu-grelha { grid-template-columns: minmax(0, 1fr); }
+      .carta { padding: 24px 22px; }
+      .destaque { padding: 32px 26px; }
+      .info-carta { padding: 26px 22px; }
+      .reservas { padding: 34px 24px; border-radius: 18px; }
+      .casa-figura .moldura, .hero-figura .moldura { border-radius: 16px; }
+    }
+
+    @media (max-width: 440px) {
+      .hero-acoes .btn { width: 100%; }
+      .selo { max-width: calc(100% - 32px); }
+      .item { gap: 10px; }
+      .exemplo { font-size: 0.76rem; }
+      .rodape-links { gap: 6px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
   <div class="exemplo">
     Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. O restaurante, a morada e os contactos são fictícios.
   </div>
 
-  <header>
-    <div class="wrap cabecalho">
-      <a href="#" class="nome">Restaurante Exemplo</a>
-      <nav>
-        <a href="#menu">Menu</a>
-        <a href="#horario">Horário</a>
-        <a href="#morada">Morada</a>
-        <a href="#contactos">Contactos</a>
+  <header class="cabecalho" id="topo">
+    <div class="wrap cabecalho-inner">
+      <a href="#topo" class="marca" aria-label="Restaurante Exemplo — voltar ao início">
+        <span class="marca-nome">Restaurante Exemplo</span>
+        <span class="marca-sub">Porto · desde 1998</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#casa">A casa</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#horario">Horário</a></li>
+          <li><a href="#morada">Morada</a></li>
+          <li><a href="#contactos">Contactos</a></li>
+        </ul>
+        <a class="btn btn-principal btn-pequeno btn-header" href="tel:+351220000000">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar
+        </a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
+          <svg class="icone-abrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icone-fechar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </nav>
+    </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+      <a class="menu-link" href="#casa">A casa</a>
+      <a class="menu-link" href="#menu">Menu</a>
+      <a class="menu-link" href="#horario">Horário</a>
+      <a class="menu-link" href="#morada">Morada</a>
+      <a class="menu-link" href="#contactos">Contactos</a>
+      <a class="btn btn-principal" href="tel:+351220000000">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Ligar: 220 000 000
+      </a>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="foto-topo">
-      <img src="hero.svg" alt="Sala do restaurante com mesas postas e luzes quentes" />
-    </div>
+  <main id="conteudo">
 
-    <div class="abertura">
-      <h1>Comida portuguesa, ao almoço e ao jantar</h1>
-      <p>Casa de bairro no Porto, aberta desde 1998. Peixe fresco, prato do dia e vinho da casa, servidos com calma.</p>
-      <div class="acoes">
-        <a class="principal" href="tel:+351220000000">Ligar: 220 000 000</a>
-        <a href="#menu">Ver o menu</a>
-      </div>
-    </div>
-
-    <section class="bloco" id="casa">
-      <div class="duas">
-        <div class="texto">
-          <h2>A casa</h2>
-          <p>Abrimos em 1998 e continuamos com a mesma ideia: comida portuguesa simples, feita todos os dias, com peixe que chega de manhã e legumes do mercado.</p>
-          <p>A sala senta 40 pessoas. Recebemos grupos e almoços de empresa; para isso, basta ligar com dois dias de antecedência.</p>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="olho">Cozinha portuguesa · Porto</p>
+          <h1 id="titulo-principal">Comida portuguesa, <em>ao almoço e ao jantar</em></h1>
+          <p class="hero-texto">Casa de bairro no Porto, aberta desde 1998. Peixe fresco, prato do dia e vinho da casa, servidos com calma.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-principal" href="tel:+351220000000">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Ligar: 220 000 000
+            </a>
+            <a class="btn btn-secundario" href="#menu">
+              Ver o menu
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+          </div>
+          <ul class="hero-factos">
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Terça a domingo
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><circle cx="12" cy="8" r="4"/></svg>
+              Sala com 40 lugares
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Porto · desde 1998
+            </li>
+          </ul>
         </div>
-        <figure class="lado">
-          <img src="prato.svg" alt="Bacalhau grelhado com batata a murro, azeitonas e salada" />
+
+        <figure class="hero-figura">
+          <div class="moldura">
+            <img src="hero.svg" width="1200" height="420" alt="Sala do restaurante com mesas postas e luzes quentes" fetchpriority="high" />
+          </div>
+          <div class="selo">
+            <span class="selo-icone" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 12v9M15 3c-1.5 2-2 4-2 6s.5 3 2 3 2-1 2-3-.5-4-2-6zM15 12v9"/></svg>
+            </span>
+            <div>
+              <strong>Prato do dia · 9,50 €</strong>
+              <span>De terça a sexta, ao almoço</span>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
 
-    <section class="bloco" id="menu">
-      <h2>Menu</h2>
-      <p class="nota-topo">Preços com IVA incluído. O menu completo também está na sala.</p>
-
-      <div class="dia">
-        <span class="titulo">Prato do dia</span>
-        <span class="detalhe">De terça a sexta, ao almoço. Sopa, prato, bebida e café.</span>
-        <strong>9,50 €</strong>
-      </div>
-
-      <div class="menu-colunas">
-        <div>
-          <h3>Entradas</h3>
-          <ul class="lista">
-            <li><span>Pão, azeite e azeitonas</span><span class="preco">2,00 €</span></li>
-            <li><span>Caldo verde</span><span class="preco">3,00 €</span></li>
-            <li><span>Alheira de caça com grelos</span><span class="preco">6,50 €</span></li>
-            <li><span>Presunto e queijo curado</span><span class="preco">7,00 €</span></li>
-            <li><span>Peixinhos da horta</span><span class="preco">5,00 €</span></li>
-          </ul>
-
-          <h3 class="mais">Pratos</h3>
-          <ul class="lista">
-            <li><span>Bacalhau grelhado com batata a murro<span class="desc">Azeitonas, grelos e salada</span></span><span class="preco">14,50 €</span></li>
-            <li><span>Francesinha</span><span class="preco">12,00 €</span></li>
-            <li><span>Posta de vitela grelhada</span><span class="preco">16,50 €</span></li>
-            <li><span>Arroz de marisco</span><span class="preco">15,00 €</span></li>
-            <li><span>Frango assado no forno com arroz</span><span class="preco">11,00 €</span></li>
-            <li><span>Bacalhau à Brás</span><span class="preco">12,50 €</span></li>
+    <!-- A casa -->
+    <section class="secao secao-clara" id="casa" aria-labelledby="casa-titulo">
+      <div class="wrap casa-grid">
+        <div class="casa-texto">
+          <p class="olho">A casa</p>
+          <h2 id="casa-titulo">Comida portuguesa simples, feita todos os dias</h2>
+          <p>Abrimos em 1998 e continuamos com a mesma ideia: comida portuguesa simples, feita todos os dias, com peixe que chega de manhã e legumes do mercado.</p>
+          <p>A sala senta 40 pessoas. Recebemos grupos e almoços de empresa; para isso, basta ligar com dois dias de antecedência.</p>
+          <ul class="casa-lista">
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Peixe fresco entregue de manhã
+            </li>
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Legumes do mercado
+            </li>
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Grupos e almoços de empresa
+            </li>
           </ul>
         </div>
-
-        <div>
-          <h3>Sobremesas</h3>
-          <ul class="lista">
-            <li><span>Pudim Abade de Priscos</span><span class="preco">4,00 €</span></li>
-            <li><span>Arroz doce</span><span class="preco">3,00 €</span></li>
-            <li><span>Mousse de chocolate</span><span class="preco">3,50 €</span></li>
-            <li><span>Fruta da estação</span><span class="preco">2,50 €</span></li>
-          </ul>
-
-          <h3 class="mais">Bebidas</h3>
-          <ul class="lista">
-            <li><span>Vinho da casa (copo / garrafa)</span><span class="preco">2,50 € / 14 €</span></li>
-            <li><span>Imperial</span><span class="preco">1,50 €</span></li>
-            <li><span>Sumo natural</span><span class="preco">2,00 €</span></li>
-            <li><span>Café</span><span class="preco">1,00 €</span></li>
-          </ul>
-        </div>
+        <figure class="casa-figura">
+          <div class="moldura">
+            <img src="prato.svg" width="800" height="600" alt="Bacalhau grelhado com batata a murro, azeitonas e salada" loading="lazy" />
+          </div>
+          <figcaption>Bacalhau grelhado com batata a murro, da nossa cozinha</figcaption>
+        </figure>
       </div>
-
-      <p class="nota-menu">Tem alergias ou intolerâncias? Diga-nos antes de pedir. Há opções vegetarianas.</p>
     </section>
 
-    <section class="bloco" id="horario">
-      <div class="duas">
-        <div>
-          <h2>Horário</h2>
-          <table>
-            <tr><th scope="row">Terça a sábado</th><td>12h00 – 15h00<br />19h00 – 22h30</td></tr>
-            <tr><th scope="row">Domingo</th><td>12h00 – 15h30</td></tr>
-            <tr><th scope="row">Segunda-feira</th><td class="fechado">Encerrado</td></tr>
+    <!-- Prato do dia -->
+    <section class="secao secao-dia" aria-labelledby="dia-titulo">
+      <div class="wrap">
+        <div class="destaque">
+          <div>
+            <p class="olho claro">Terça a sexta · ao almoço</p>
+            <h2 id="dia-titulo">Prato do dia</h2>
+            <p>Sopa, prato, bebida e café. Servido ao almoço, de terça a sexta.</p>
+          </div>
+          <div class="destaque-preco">
+            <strong>9,50 €</strong>
+            <span>IVA incluído</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="secao" id="menu" aria-labelledby="menu-titulo">
+      <div class="wrap">
+        <div class="secao-cabeca">
+          <div>
+            <p class="olho">Menu</p>
+            <h2 id="menu-titulo">O que se come</h2>
+          </div>
+          <p class="secao-nota">Preços com IVA incluído. O menu completo também está na sala.</p>
+        </div>
+
+        <div class="menu-grelha">
+          <div class="carta">
+            <h3>Entradas <small>Para começar</small></h3>
+            <ul>
+              <li class="item"><span class="item-nome">Pão, azeite e azeitonas</span><span class="item-preco">2,00 €</span></li>
+              <li class="item"><span class="item-nome">Caldo verde</span><span class="item-preco">3,00 €</span></li>
+              <li class="item"><span class="item-nome">Alheira de caça com grelos</span><span class="item-preco">6,50 €</span></li>
+              <li class="item"><span class="item-nome">Presunto e queijo curado</span><span class="item-preco">7,00 €</span></li>
+              <li class="item"><span class="item-nome">Peixinhos da horta</span><span class="item-preco">5,00 €</span></li>
+            </ul>
+          </div>
+
+          <div class="carta">
+            <h3>Pratos <small>Da cozinha</small></h3>
+            <ul>
+              <li class="item">
+                <span><span class="item-nome">Bacalhau grelhado com batata a murro</span><span class="item-desc">Azeitonas, grelos e salada</span></span>
+                <span class="item-preco">14,50 €</span>
+              </li>
+              <li class="item"><span class="item-nome">Francesinha</span><span class="item-preco">12,00 €</span></li>
+              <li class="item"><span class="item-nome">Posta de vitela grelhada</span><span class="item-preco">16,50 €</span></li>
+              <li class="item"><span class="item-nome">Arroz de marisco</span><span class="item-preco">15,00 €</span></li>
+              <li class="item"><span class="item-nome">Frango assado no forno com arroz</span><span class="item-preco">11,00 €</span></li>
+              <li class="item"><span class="item-nome">Bacalhau à Brás</span><span class="item-preco">12,50 €</span></li>
+            </ul>
+          </div>
+
+          <div class="carta">
+            <h3>Sobremesas <small>Para terminar</small></h3>
+            <ul>
+              <li class="item"><span class="item-nome">Pudim Abade de Priscos</span><span class="item-preco">4,00 €</span></li>
+              <li class="item"><span class="item-nome">Arroz doce</span><span class="item-preco">3,00 €</span></li>
+              <li class="item"><span class="item-nome">Mousse de chocolate</span><span class="item-preco">3,50 €</span></li>
+              <li class="item"><span class="item-nome">Fruta da estação</span><span class="item-preco">2,50 €</span></li>
+            </ul>
+          </div>
+
+          <div class="carta">
+            <h3>Bebidas <small>Da casa</small></h3>
+            <ul>
+              <li class="item"><span class="item-nome">Vinho da casa <span class="item-desc">Copo ou garrafa</span></span><span class="item-preco">2,50 € / 14 €</span></li>
+              <li class="item"><span class="item-nome">Imperial</span><span class="item-preco">1,50 €</span></li>
+              <li class="item"><span class="item-nome">Sumo natural</span><span class="item-preco">2,00 €</span></li>
+              <li class="item"><span class="item-nome">Café</span><span class="item-preco">1,00 €</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="aviso">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>Tem alergias ou intolerâncias? Diga-nos antes de pedir. Há opções vegetarianas.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Horário e morada -->
+    <section class="secao secao-clara" id="horario" aria-labelledby="horario-titulo">
+      <div class="wrap info-grelha">
+        <div class="info-carta">
+          <p class="olho">Horário</p>
+          <h2 id="horario-titulo">Quando estamos abertos</h2>
+          <table class="horas">
+            <tbody>
+              <tr data-dias="2,3,4,5,6">
+                <th scope="row">Terça a sábado <span class="marca-hoje" hidden>Hoje</span></th>
+                <td>12h00 – 15h00<br />19h00 – 22h30</td>
+              </tr>
+              <tr data-dias="0">
+                <th scope="row">Domingo <span class="marca-hoje" hidden>Hoje</span></th>
+                <td>12h00 – 15h30</td>
+              </tr>
+              <tr data-dias="1">
+                <th scope="row">Segunda-feira</th>
+                <td class="fechado">Encerrado</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-        <div id="morada" class="morada">
+
+        <div class="info-carta" id="morada">
+          <p class="olho">Morada</p>
           <h2>Onde estamos</h2>
-          <p>Rua do Exemplo, 12<br />4000-000 Porto</p>
-          <p>Estacionamento na rua. Entrada com degraus.</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+          <address class="morada-endereco">
+            Rua do Exemplo, 12<br />
+            4000-000 Porto
+          </address>
+          <p class="texto">Estacionamento na rua. Entrada com degraus.</p>
+          <a class="btn btn-secundario btn-espaco" href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener noreferrer">
+            Abrir no Google Maps
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="bloco" id="contactos">
-      <h2>Reservas e contactos</h2>
-      <p>Reserve por telefone ou email. Para grupos com mais de 8 pessoas, avise-nos com dois dias de antecedência.</p>
-      <p class="telefone"><a href="tel:+351220000000">220 000 000</a></p>
-      <p><a href="mailto:geral@restaurante-exemplo.pt">geral@restaurante-exemplo.pt</a><br />Facebook: /restauranteexemplo</p>
+    <!-- Reservas e contactos -->
+    <section class="secao" id="contactos" aria-labelledby="contactos-titulo">
+      <div class="wrap">
+        <div class="reservas">
+          <div class="reservas-texto">
+            <p class="olho claro">Reservas e contactos</p>
+            <h2 id="contactos-titulo">Reserve a sua mesa</h2>
+            <p>Reserve por telefone ou email. Para grupos com mais de 8 pessoas, avise-nos com dois dias de antecedência.</p>
+          </div>
+          <div class="reservas-acoes">
+            <a class="telefone" href="tel:+351220000000">220 000 000</a>
+            <div class="reservas-botoes">
+              <a class="btn btn-claro" href="tel:+351220000000">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Ligar agora
+              </a>
+              <a class="btn btn-contorno-claro" href="mailto:geral@restaurante-exemplo.pt">Enviar email</a>
+            </div>
+            <p class="reservas-contactos">
+              <a href="mailto:geral@restaurante-exemplo.pt">geral@restaurante-exemplo.pt</a><br />
+              Facebook: /restauranteexemplo
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="rodape">
     <div class="wrap">
-      <p>Restaurante Exemplo, Porto</p>
-      <p>Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.</p>
+      <div class="rodape-topo">
+        <div>
+          <a class="rodape-marca" href="#topo">Restaurante Exemplo</a>
+          <p>Cozinha portuguesa no Porto, desde 1998.</p>
+        </div>
+        <nav aria-label="Ligações do rodapé">
+          <ul class="rodape-links">
+            <li><a href="#casa">A casa</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#horario">Horário</a></li>
+            <li><a href="#morada">Morada</a></li>
+            <li><a href="#contactos">Contactos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="rodape-nota">
+        Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.
+      </p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var cabecalho = document.querySelector('.cabecalho');
+      var botao = document.getElementById('menu-btn');
+      var painel = document.getElementById('menu-movel');
+
+      function fecharMenu() {
+        botao.setAttribute('aria-expanded', 'false');
+        botao.setAttribute('aria-label', 'Abrir menu');
+        painel.hidden = true;
+      }
+
+      botao.addEventListener('click', function () {
+        var aberto = botao.getAttribute('aria-expanded') === 'true';
+        botao.setAttribute('aria-expanded', String(!aberto));
+        botao.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+        painel.hidden = aberto;
+      });
+
+      painel.addEventListener('click', function (evento) {
+        if (evento.target.closest('a')) fecharMenu();
+      });
+
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && !painel.hidden) {
+          fecharMenu();
+          botao.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 860) fecharMenu();
+      });
+
+      window.addEventListener('scroll', function () {
+        cabecalho.classList.toggle('fixo', window.scrollY > 8);
+      }, { passive: true });
+
+      // Destacar o dia de hoje na tabela de horário
+      try {
+        var hoje = new Date().getDay();
+        var linhas = document.querySelectorAll('.horas tr[data-dias]');
+        linhas.forEach(function (linha) {
+          var dias = linha.getAttribute('data-dias').split(',');
+          if (dias.indexOf(String(hoje)) !== -1) {
+            linha.classList.add('hoje');
+            var marca = linha.querySelector('.marca-hoje');
+            if (marca) marca.hidden = false;
+          }
+        });
+      } catch (erro) {
+        // sem destaque; a tabela continua legível
+      }
+    })();
+  </script>
 
 </body>
 </html>
