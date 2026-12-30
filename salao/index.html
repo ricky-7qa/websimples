@@ -3,270 +3,757 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salão Exemplo — Porto</title>
-  <meta name="description" content="Salão de beleza no Porto. Corte, cor, unhas e tratamentos. Serviços, preços, horário, localização e marcações. Página de exemplo da WebSimples." />
+  <title>Salão Exemplo — Cabelo e unhas no Porto</title>
+  <meta name="description" content="Salão de beleza no Porto. Corte, cor, brushing, manicure e tratamentos, por marcação. Veja os serviços, os preços, o horário, a morada e marque a sua hora." />
+  <meta name="theme-color" content="#23402e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Salão Exemplo — Cabelo e unhas no Porto" />
+  <meta property="og:description" content="Salão de bairro no Porto. Corte, cor, unhas e tratamentos, por marcação." />
+  <meta property="og:locale" content="pt_PT" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323402e'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23f3ead8'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="hero.svg" />
   <style>
     :root {
       --paper: #faf8f2;
-      --white: #fffdf8;
+      --surface: #fffdf8;
       --ink: #20231f;
       --muted: #5d625c;
       --green: #23402e;
       --green-dark: #193021;
+      --green-soft: #edf1ea;
       --gold: #96702a;
-      --line: #dbd4c3;
+      --gold-ink: #7a5a1e;
+      --gold-soft: #f3ead8;
+      --line: #e2dccb;
+      --line-soft: #ece6d8;
+      --danger: #8f3626;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px -24px rgba(25, 48, 33, 0.35);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --wrap: 1120px;
+      --header-h: 72px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: var(--green); margin: 0; }
-    a { color: var(--green); }
-    img { display: block; max-width: 100%; height: auto; }
 
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--green); margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    a:hover { color: var(--green-dark); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    ::selection { background: var(--gold-soft); color: var(--ink); }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    .saltar {
+      position: absolute; left: 16px; top: -60px;
+      background: var(--green); color: #f7f3e8;
+      padding: 10px 16px; border-radius: 8px; z-index: 100;
+      text-decoration: none; font-size: 0.9rem;
+      transition: top 0.15s ease;
+    }
+    .saltar:focus { top: 12px; color: #f7f3e8; }
+
+    .olho {
+      font-family: var(--sans);
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-ink);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .olho::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.7; }
+    .olho.claro { color: #e6c98a; }
+
+    /* ---------- Banner de exemplo ---------- */
     .exemplo {
       background: #efe9db;
       color: #4b4f4a;
       font-size: 0.82rem;
       text-align: center;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-bottom: 1px solid var(--line);
     }
+    .exemplo a { color: var(--green); }
 
-    header { border-bottom: 1px solid var(--line); }
+    /* ---------- Cabeçalho ---------- */
     .cabecalho {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 6px 20px;
-      padding: 16px 0;
-    }
-    .nome { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; text-decoration: none; }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.9rem; }
-    nav a:hover { color: var(--green); text-decoration: underline; }
-
-    .foto-topo { margin-top: 24px; }
-    .foto-topo img { width: 100%; border: 1px solid var(--line); }
-
-    .abertura { padding: 24px 0 32px; }
-    .abertura h1 { font-size: clamp(1.7rem, 4.4vw, 2.3rem); line-height: 1.2; margin-bottom: 12px; max-width: 640px; }
-    .abertura p { color: var(--muted); max-width: 600px; margin: 0 0 18px; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
-    .acoes a { font-size: 0.95rem; }
-    .acoes .principal {
-      text-decoration: none;
-      background: var(--green);
-      color: #f7f3e8;
-      padding: 10px 18px;
-      border-radius: 2px;
-    }
-    .acoes .principal:hover { background: var(--green-dark); }
-
-    .bloco { border-top: 1px solid var(--line); padding: 32px 0; scroll-margin-top: 10px; }
-    .bloco h2 { font-size: 1.55rem; margin-bottom: 14px; }
-    .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-    .texto p, .bloco > p { margin: 0 0 12px; max-width: 600px; }
-    .texto p { color: var(--ink); }
-    .lado { margin: 0; }
-    .lado img { width: 100%; border: 1px solid var(--line); }
-
-    .nota-topo { color: var(--muted); font-size: 0.92rem; }
-    .destaque {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 18px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 14px 16px;
-      margin: 18px 0 26px;
-    }
-    .destaque .titulo { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; color: var(--green); }
-    .destaque .detalhe { color: var(--muted); font-size: 0.92rem; flex: 1 1 220px; }
-    .destaque strong { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 1.3rem; color: var(--green); white-space: nowrap; }
-
-    .menu-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    .menu-colunas h3 {
-      font-size: 1.1rem;
-      padding-bottom: 6px;
-      margin: 0 0 4px;
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 248, 242, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.2s ease;
     }
-    .menu-colunas h3.mais { margin-top: 28px; }
-    .lista { list-style: none; margin: 0; padding: 0; }
-    .lista li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px dotted #e3ddce;
-      font-size: 0.95rem;
+    .cabecalho.fixo { box-shadow: 0 8px 24px -18px rgba(25, 48, 33, 0.5); }
+    .cabecalho-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: var(--header-h);
     }
-    .lista li:last-child { border-bottom: none; }
-    .lista .desc { display: block; font-size: 0.85rem; color: var(--muted); }
-    .lista .preco { white-space: nowrap; color: var(--green); }
-    .nota-menu { margin-top: 24px; color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+    .marca { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; padding: 6px 0; }
+    .marca-nome { font-family: var(--serif); font-size: 1.35rem; color: var(--green); }
+    .marca-sub { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { text-align: left; font-weight: normal; }
-    td { text-align: right; }
-    tr:last-child th, tr:last-child td { border-bottom: none; }
-    .fechado { color: #8f3626; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .nav-links a:hover { color: var(--green); border-bottom-color: var(--gold); }
 
-    .bloco .morada p { margin: 0 0 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--sans); font-size: 0.95rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn svg { flex: none; }
+    .btn-principal { background: var(--green); color: #f7f3e8; }
+    .btn-principal:hover { background: var(--green-dark); color: #fffdf8; }
+    .btn-secundario { background: transparent; color: var(--green); border-color: #c9c1ae; }
+    .btn-secundario:hover { background: var(--surface); border-color: var(--green); color: var(--green-dark); }
+    .btn-pequeno { min-height: 42px; padding: 9px 16px; font-size: 0.9rem; }
+    .btn-claro { background: #f4ecd9; color: var(--green-dark); }
+    .btn-claro:hover { background: #fffdf8; color: var(--green-dark); }
+    .btn-contorno-claro { background: transparent; color: #f4ecd9; border-color: rgba(244, 236, 217, 0.45); }
+    .btn-contorno-claro:hover { background: rgba(244, 236, 217, 0.12); color: #fffdf8; border-color: #f4ecd9; }
 
-    .telefone { font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; margin: 14px 0 8px; }
-    .telefone a { text-decoration: none; border-bottom: 1px solid var(--gold); }
+    .menu-btn {
+      display: none;
+      width: 46px; height: 46px;
+      align-items: center; justify-content: center;
+      background: transparent; color: var(--green);
+      border: 1px solid #c9c1ae; border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .menu-btn:hover { background: var(--surface); }
+    .menu-btn .icone-fechar { display: none; }
+    .menu-btn[aria-expanded="true"] .icone-abrir { display: none; }
+    .menu-btn[aria-expanded="true"] .icone-fechar { display: block; }
 
-    footer {
+    .menu-movel {
       border-top: 1px solid var(--line);
-      padding: 20px 0 30px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
+      background: var(--paper);
+      padding: 8px 24px 22px;
     }
-    footer p { margin: 4px 0; }
+    .menu-movel a.menu-link {
+      display: block; padding: 13px 2px;
+      border-bottom: 1px solid var(--line-soft);
+      text-decoration: none; color: var(--ink); font-size: 1rem;
+    }
+    .menu-movel a.menu-link:hover { color: var(--green); }
+    .menu-movel .btn { margin-top: 16px; width: 100%; }
 
-    @media (max-width: 700px) {
-      .cabecalho { padding: 12px 0; }
-      nav a { margin-left: 0; margin-right: 14px; }
-      .foto-topo { margin-top: 16px; }
-      .bloco { padding: 26px 0; }
-      .duas, .menu-colunas { grid-template-columns: 1fr; gap: 20px; }
-      .menu-colunas { gap: 26px; }
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.05rem);
+      line-height: 1.08;
+    }
+    .hero h1 em { display: block; font-style: italic; color: var(--gold); }
+    .hero-texto { margin-top: 20px; max-width: 46ch; color: var(--muted); font-size: 1.08rem; }
+    .hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-factos {
+      display: flex; flex-wrap: wrap; gap: 10px 26px;
+      margin-top: 34px; padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .hero-factos li { display: flex; align-items: center; gap: 8px; }
+    .hero-factos svg { color: var(--gold); flex: none; }
+    .hero-figura { position: relative; margin: 0; }
+    .hero-figura .moldura {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--green-dark);
+    }
+    .hero-figura img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+    .selo {
+      position: absolute; left: -14px; bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 12px;
+      max-width: 290px;
+    }
+    .selo-icone {
+      width: 38px; height: 38px; flex: none;
+      display: grid; place-items: center;
+      border-radius: 10px; background: var(--green-soft); color: var(--green);
+    }
+    .selo strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--green); line-height: 1.2; white-space: nowrap; }
+    .selo span { font-size: 0.78rem; color: var(--muted); }
+
+    /* ---------- Secções ---------- */
+    .secao { padding: 80px 0; }
+    .secao-clara { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .secao-dia { padding-bottom: 0; }
+    .secao-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 36px; }
+    .secao-cabeca h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+    .secao-nota { color: var(--muted); font-size: 0.92rem; max-width: 38ch; }
+
+    /* O salão */
+    .casa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .casa-texto h2 { font-size: clamp(1.75rem, 2.6vw, 2.15rem); margin-bottom: 18px; }
+    .casa-texto p { color: var(--muted); margin-bottom: 14px; max-width: 52ch; font-size: 1.03rem; }
+    .casa-lista { margin-top: 24px; display: grid; gap: 12px; }
+    .casa-lista li { display: flex; align-items: center; gap: 12px; font-size: 0.97rem; }
+    .casa-lista .marca-ok {
+      width: 24px; height: 24px; flex: none; border-radius: 50%;
+      background: var(--green-soft); color: var(--green);
+      display: grid; place-items: center;
+    }
+    .casa-figura { margin: 0; }
+    .casa-figura .moldura { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .casa-figura img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .casa-figura figcaption { margin-top: 12px; font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .casa-figura figcaption::before { content: ""; width: 18px; height: 1px; background: var(--gold); }
+
+    /* Destaque (cartão de cliente) */
+    .destaque {
+      position: relative; overflow: hidden;
+      background: var(--green);
+      color: #f4ecd9;
+      border-radius: 22px;
+      padding: 40px 44px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px;
+    }
+    .destaque::after {
+      content: ""; position: absolute; right: -90px; top: -110px;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 201, 138, 0.22), rgba(230, 201, 138, 0) 68%);
+      pointer-events: none;
+    }
+    .destaque h2 { color: #fffdf8; font-size: clamp(1.8rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    .destaque p { color: rgba(244, 236, 217, 0.82); max-width: 44ch; }
+    .destaque .olho { margin-bottom: 10px; }
+    .destaque-preco { display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
+    .destaque-preco strong { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5vw, 3.4rem); color: #fffdf8; line-height: 1; }
+    .destaque-preco span { font-size: 0.82rem; color: #e6c98a; margin-top: 8px; letter-spacing: 0.04em; }
+
+    /* Serviços */
+    .menu-grelha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+    .carta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .carta h3 {
+      font-size: 1.35rem; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    }
+    .carta h3 small { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink); white-space: nowrap; }
+    .item {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px dotted #ddd5c3;
+    }
+    .item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .item-nome { font-size: 0.98rem; color: var(--ink); }
+    .item-desc { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 1px; }
+    .item-preco { white-space: nowrap; font-size: 0.95rem; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .aviso {
+      margin-top: 26px; display: flex; align-items: flex-start; gap: 12px;
+      background: var(--gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.93rem; color: #4c4030;
+      max-width: 760px;
+    }
+    .aviso svg { flex: none; color: var(--gold-ink); margin-top: 2px; }
+
+    /* Horário e morada */
+    .info-grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .info-carta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex; flex-direction: column;
+    }
+    .info-carta h2 { font-size: clamp(1.55rem, 2.4vw, 1.9rem); margin-bottom: 18px; }
+    .horas { width: 100%; border-collapse: collapse; }
+    .horas th, .horas td { padding: 13px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; text-align: left; font-weight: 400; }
+    .horas th { font-size: 0.96rem; color: var(--ink); }
+    .horas td { text-align: right; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .horas tr:last-child th, .horas tr:last-child td { border-bottom: none; }
+    .horas tr.hoje th, .horas tr.hoje td { color: var(--green-dark); }
+    .marca-hoje {
+      display: inline-block; margin-left: 8px; padding: 2px 8px;
+      background: var(--green-soft); color: var(--green);
+      border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px;
+    }
+    .fechado { color: var(--danger) !important; }
+    .morada-endereco { font-style: normal; font-family: var(--serif); font-size: 1.35rem; color: var(--green); line-height: 1.35; margin-bottom: 14px; }
+    .info-carta .texto { color: var(--muted); margin-bottom: 10px; max-width: 40ch; }
+    .info-carta .btn { margin-top: auto; align-self: flex-start; }
+    .info-carta .btn-espaco { margin-top: 22px; }
+
+    /* Marcações */
+    .reservas {
+      background: var(--green);
+      color: #f4ecd9;
+      border-radius: 22px;
+      padding: 48px;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px 56px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .reservas::after {
+      content: ""; position: absolute; left: -120px; bottom: -160px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 201, 138, 0.18), rgba(230, 201, 138, 0) 68%);
+      pointer-events: none;
+    }
+    .reservas-texto { position: relative; z-index: 1; }
+    .reservas h2 { color: #fffdf8; font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-bottom: 14px; }
+    .reservas-texto p { color: rgba(244, 236, 217, 0.82); max-width: 46ch; }
+    .reservas-acoes { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+    .telefone { font-family: var(--serif); font-size: clamp(2.1rem, 3.6vw, 2.8rem); color: #fffdf8; text-decoration: none; border-bottom: 1px solid rgba(230, 201, 138, 0.6); line-height: 1.15; }
+    .telefone:hover { color: #fffdf8; border-bottom-color: #fffdf8; }
+    .reservas-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .reservas-contactos { margin-top: 18px; font-size: 0.9rem; color: rgba(244, 236, 217, 0.78); line-height: 1.7; }
+    .reservas-contactos a { color: #f4ecd9; text-decoration-color: rgba(244, 236, 217, 0.5); }
+    .reservas-contactos a:hover { color: #fffdf8; }
+
+    /* ---------- Rodapé ---------- */
+    .rodape { padding: 44px 0 34px; color: var(--muted); font-size: 0.88rem; }
+    .rodape-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .rodape-marca { font-family: var(--serif); font-size: 1.3rem; color: var(--green); display: block; margin-bottom: 6px; text-decoration: none; }
+    .rodape-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .rodape-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .rodape-links a:hover { color: var(--green); text-decoration: underline; }
+    .rodape-nota { margin-top: 18px; max-width: 70ch; line-height: 1.65; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 960px) {
+      .hero { padding: 40px 0 56px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-figura img { aspect-ratio: 16 / 9; }
+      .selo { left: 16px; bottom: 16px; }
+      .casa-grid { grid-template-columns: 1fr; gap: 36px; }
+      .casa-figura { order: -1; }
+      .casa-figura img { aspect-ratio: 16 / 10; }
+      .reservas { grid-template-columns: 1fr; padding: 40px 36px; }
+      .info-grelha { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      :root { --header-h: 64px; }
+      .nav-links, .nav .btn-header { display: none; }
+      .menu-btn { display: inline-flex; }
+      .marca-sub { display: none; }
+      .marca-nome { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }
+      .secao { padding: 58px 0; }
+      .menu-grelha { grid-template-columns: minmax(0, 1fr); }
+      .carta { padding: 24px 22px; }
+      .destaque { padding: 32px 26px; }
+      .info-carta { padding: 26px 22px; }
+      .reservas { padding: 34px 24px; border-radius: 18px; }
+      .casa-figura .moldura, .hero-figura .moldura { border-radius: 16px; }
+    }
+
+    @media (max-width: 440px) {
+      .hero-acoes .btn { width: 100%; }
+      .selo { max-width: calc(100% - 32px); }
+      .item { gap: 10px; }
+      .exemplo { font-size: 0.76rem; }
+      .rodape-links { gap: 6px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
   <div class="exemplo">
     Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. O salão, a morada e os contactos são fictícios.
   </div>
 
-  <header>
-    <div class="wrap cabecalho">
-      <a href="#" class="nome">Salão Exemplo</a>
-      <nav>
-        <a href="#servicos">Serviços</a>
-        <a href="#precos">Preços</a>
-        <a href="#horario">Horário</a>
-        <a href="#morada">Morada</a>
-        <a href="#marcacoes">Marcações</a>
+  <header class="cabecalho" id="topo">
+    <div class="wrap cabecalho-inner">
+      <a href="#topo" class="marca" aria-label="Salão Exemplo — voltar ao início">
+        <span class="marca-nome">Salão Exemplo</span>
+        <span class="marca-sub">Porto · cabelo e unhas</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#casa">O salão</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#horario">Horário</a></li>
+          <li><a href="#morada">Morada</a></li>
+          <li><a href="#marcacoes">Marcações</a></li>
+        </ul>
+        <a class="btn btn-principal btn-pequeno btn-header" href="tel:+351220000000">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar
+        </a>
+        <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
+          <svg class="icone-abrir" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icone-fechar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </nav>
+    </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+      <a class="menu-link" href="#casa">O salão</a>
+      <a class="menu-link" href="#servicos">Serviços</a>
+      <a class="menu-link" href="#horario">Horário</a>
+      <a class="menu-link" href="#morada">Morada</a>
+      <a class="menu-link" href="#marcacoes">Marcações</a>
+      <a class="btn btn-principal" href="tel:+351220000000">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Ligar: 220 000 000
+      </a>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="foto-topo">
-      <img src="hero.svg" alt="Sala do salão com espelhos em arco, cadeiras e luzes quentes" />
-    </div>
+  <main id="conteudo">
 
-    <div class="abertura">
-      <h1>Cabelo e unhas, com calma e atenção</h1>
-      <p>Salão de bairro no Porto. Corte, cor, brushing, manicure e tratamentos, por marcação. Atendemos homens e mulheres.</p>
-      <div class="acoes">
-        <a class="principal" href="tel:+351220000000">Ligar: 220 000 000</a>
-        <a href="#precos">Ver serviços e preços</a>
-      </div>
-    </div>
-
-    <section class="bloco" id="casa">
-      <div class="duas">
-        <div class="texto">
-          <h2>O salão</h2>
-          <p>Somos uma equipa pequena e trabalhamos com hora marcada. Assim não tens de esperar e cada pessoa tem o tempo que o trabalho pede.</p>
-          <p>Usamos produtos de marcas de confiança e dizemos sempre o preço antes de começar. Para colorações e tratamentos, fazemos primeiro uma avaliação do cabelo.</p>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="olho">Cabelo e unhas · Porto</p>
+          <h1 id="titulo-principal">Cabelo e unhas, <em>com calma e atenção</em></h1>
+          <p class="hero-texto">Salão de bairro no Porto. Corte, cor, brushing, manicure e tratamentos, por marcação. Atendemos homens e mulheres.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-principal" href="tel:+351220000000">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Ligar: 220 000 000
+            </a>
+            <a class="btn btn-secundario" href="#servicos">
+              Ver serviços e preços
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+          </div>
+          <ul class="hero-factos">
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Terça a sábado
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><circle cx="12" cy="8" r="4"/></svg>
+              Atendimento por marcação
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Porto · Bonfim
+            </li>
+          </ul>
         </div>
-        <figure class="lado">
-          <img src="detalhe.svg" alt="Bancada do salão com espelho redondo, frascos de produtos e uma toalha dobrada" />
+
+        <figure class="hero-figura">
+          <div class="moldura">
+            <img src="hero.svg" width="1200" height="420" alt="Sala do salão com espelhos em arco, cadeiras e luzes quentes" fetchpriority="high" />
+          </div>
+          <div class="selo">
+            <span class="selo-icone" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <strong>Hora marcada</strong>
+              <span>Sem esperas, com marcação</span>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
 
-    <section class="bloco" id="servicos">
-      <h2>Serviços</h2>
-      <p class="nota-topo">Preços com IVA incluído. O valor final pode mudar conforme o cabelo e o trabalho; confirmamos na marcação.</p>
-
-      <div class="menu-colunas" style="margin-top: 22px;">
-        <div>
-          <h3>Cabelo</h3>
-          <ul class="lista">
-            <li><span>Corte de homem<span class="desc">Lavagem e acabamento incluídos</span></span><span class="preco">14,00 €</span></li>
-            <li><span>Corte de mulher<span class="desc">Lavagem, corte e brushing</span></span><span class="preco">22,00 €</span></li>
-            <li><span>Brushing</span><span class="preco">14,00 €</span></li>
-            <li><span>Coloração<span class="desc">Cor única, com avaliação do cabelo</span></span><span class="preco">desde 35,00 €</span></li>
-            <li><span>Madeixas ou balayage</span><span class="preco">desde 50,00 €</span></li>
-            <li><span>Hidratação ou reconstrução</span><span class="preco">desde 18,00 €</span></li>
+    <!-- O salão -->
+    <section class="secao secao-clara" id="casa" aria-labelledby="casa-titulo">
+      <div class="wrap casa-grid">
+        <div class="casa-texto">
+          <p class="olho">O salão</p>
+          <h2 id="casa-titulo">Uma equipa pequena, com hora marcada</h2>
+          <p>Somos uma equipa pequena e trabalhamos com hora marcada. Assim não tem de esperar e cada pessoa tem o tempo que o trabalho pede.</p>
+          <p>Usamos produtos de marcas de confiança e dizemos sempre o preço antes de começar. Para colorações e tratamentos, fazemos primeiro uma avaliação do cabelo.</p>
+          <ul class="casa-lista">
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Hora marcada, sem esperas
+            </li>
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Produtos de marcas de confiança
+            </li>
+            <li>
+              <span class="marca-ok" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+              Preço combinado antes de começar
+            </li>
           </ul>
         </div>
-        <div>
-          <h3>Unhas e rosto</h3>
-          <ul class="lista">
-            <li><span>Manicure<span class="desc">Com verniz normal</span></span><span class="preco">15,00 €</span></li>
-            <li><span>Verniz em gel</span><span class="preco">25,00 €</span></li>
-            <li><span>Pedicura</span><span class="preco">20,00 €</span></li>
-            <li><span>Design de sobrancelhas</span><span class="preco">8,00 €</span></li>
-            <li><span>Depilação de buço ou linha</span><span class="preco">6,00 €</span></li>
-            <li><span>Limpeza de pele</span><span class="preco">30,00 €</span></li>
-          </ul>
-        </div>
+        <figure class="casa-figura">
+          <div class="moldura">
+            <img src="detalhe.svg" width="800" height="600" alt="Bancada do salão com espelho redondo, frascos de produtos e uma toalha dobrada" loading="lazy" />
+          </div>
+          <figcaption>Espelho redondo, produtos e toalhas da nossa bancada</figcaption>
+        </figure>
       </div>
-
-      <p class="nota-menu">Para casamentos, grupos ou outras pessoas no mesmo dia, ligue com antecedência e combinamos a hora.</p>
     </section>
 
-    <section class="bloco" id="precos">
-      <div class="destaque">
-        <span class="titulo">Cartão de cliente</span>
-        <span class="detalhe">No 10.º corte, o corte seguinte é grátis.</span>
-        <strong>Grátis</strong>
+    <!-- Cartão de cliente -->
+    <section class="secao secao-dia" aria-labelledby="cartao-titulo">
+      <div class="wrap">
+        <div class="destaque">
+          <div>
+            <p class="olho claro">Cartão de cliente</p>
+            <h2 id="cartao-titulo">O corte seguinte ao 10.º é grátis</h2>
+            <p>No 10.º corte, o corte seguinte é grátis. Peça o seu cartão na receção.</p>
+          </div>
+          <div class="destaque-preco">
+            <strong>Grátis</strong>
+            <span>No corte seguinte ao 10.º</span>
+          </div>
+        </div>
       </div>
-      <div class="duas">
-        <div>
-          <h2>Horário</h2>
-          <table>
-            <tr><th scope="row">Terça a sexta-feira</th><td>9h30 – 19h00</td></tr>
-            <tr><th scope="row">Sábado</th><td>9h00 – 18h00</td></tr>
-            <tr><th scope="row">Domingo e segunda-feira</th><td class="fechado">Encerrado</td></tr>
+    </section>
+
+    <!-- Serviços -->
+    <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="wrap">
+        <div class="secao-cabeca">
+          <div>
+            <p class="olho">Serviços</p>
+            <h2 id="servicos-titulo">Cabelo, unhas e rosto</h2>
+          </div>
+          <p class="secao-nota">Preços com IVA incluído. O valor final pode mudar conforme o cabelo e o trabalho; confirmamos na marcação.</p>
+        </div>
+
+        <div class="menu-grelha">
+          <div class="carta">
+            <h3>Cabelo <small>Corte e cor</small></h3>
+            <ul>
+              <li class="item">
+                <span><span class="item-nome">Corte de homem</span><span class="item-desc">Lavagem e acabamento incluídos</span></span>
+                <span class="item-preco">14,00 €</span>
+              </li>
+              <li class="item">
+                <span><span class="item-nome">Corte de mulher</span><span class="item-desc">Lavagem, corte e brushing</span></span>
+                <span class="item-preco">22,00 €</span>
+              </li>
+              <li class="item"><span class="item-nome">Brushing</span><span class="item-preco">14,00 €</span></li>
+              <li class="item">
+                <span><span class="item-nome">Coloração</span><span class="item-desc">Cor única, com avaliação do cabelo</span></span>
+                <span class="item-preco">desde 35,00 €</span>
+              </li>
+              <li class="item"><span class="item-nome">Madeixas ou balayage</span><span class="item-preco">desde 50,00 €</span></li>
+              <li class="item"><span class="item-nome">Hidratação ou reconstrução</span><span class="item-preco">desde 18,00 €</span></li>
+            </ul>
+          </div>
+
+          <div class="carta">
+            <h3>Unhas e rosto <small>Mãos e pele</small></h3>
+            <ul>
+              <li class="item">
+                <span><span class="item-nome">Manicure</span><span class="item-desc">Com verniz normal</span></span>
+                <span class="item-preco">15,00 €</span>
+              </li>
+              <li class="item"><span class="item-nome">Verniz em gel</span><span class="item-preco">25,00 €</span></li>
+              <li class="item"><span class="item-nome">Pedicura</span><span class="item-preco">20,00 €</span></li>
+              <li class="item"><span class="item-nome">Design de sobrancelhas</span><span class="item-preco">8,00 €</span></li>
+              <li class="item"><span class="item-nome">Depilação de buço ou linha</span><span class="item-preco">6,00 €</span></li>
+              <li class="item"><span class="item-nome">Limpeza de pele</span><span class="item-preco">30,00 €</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="aviso">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>Para casamentos, grupos ou outras pessoas no mesmo dia, ligue com antecedência e combinamos a hora.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Horário e morada -->
+    <section class="secao secao-clara" id="horario" aria-labelledby="horario-titulo">
+      <div class="wrap info-grelha">
+        <div class="info-carta">
+          <p class="olho">Horário</p>
+          <h2 id="horario-titulo">Quando estamos abertos</h2>
+          <table class="horas">
+            <tbody>
+              <tr data-dias="2,3,4,5">
+                <th scope="row">Terça a sexta-feira <span class="marca-hoje" hidden>Hoje</span></th>
+                <td>9h30 – 19h00</td>
+              </tr>
+              <tr data-dias="6">
+                <th scope="row">Sábado <span class="marca-hoje" hidden>Hoje</span></th>
+                <td>9h00 – 18h00</td>
+              </tr>
+              <tr>
+                <th scope="row">Domingo e segunda-feira</th>
+                <td class="fechado">Encerrado</td>
+              </tr>
+            </tbody>
           </table>
         </div>
-        <div id="horario" class="morada">
+
+        <div class="info-carta" id="morada">
+          <p class="olho">Morada</p>
           <h2>Onde estamos</h2>
-          <p>Rua do Exemplo, 12<br />4000-000 Porto</p>
-          <p>Autocarro à porta. Estacionamento na rua.</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+          <address class="morada-endereco">
+            Rua do Exemplo, 12<br />
+            4000-000 Porto
+          </address>
+          <p class="texto">Estamos na zona do Bonfim, perto do Metro. Autocarro à porta e estacionamento na rua.</p>
+          <a class="btn btn-secundario btn-espaco" href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener noreferrer">
+            Abrir no Google Maps
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="bloco" id="morada">
-      <h2>Como chegar</h2>
-      <p>Estamos na zona do Bonfim, perto do Metro. Se vieres de carro, há estacionamento na rua.</p>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Porto" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
-    </section>
-
-    <section class="bloco" id="marcacoes">
-      <h2>Marcações e contactos</h2>
-      <p>Marcação por telefone ou WhatsApp. Se não puderes aparecer, avisa-nos com 24 horas de antecedência.</p>
-      <p class="telefone"><a href="tel:+351220000000">220 000 000</a></p>
-      <p><a href="mailto:geral@salao-exemplo.pt">geral@salao-exemplo.pt</a><br />WhatsApp: 910 000 000<br />Facebook: /salaoexemplo</p>
+    <!-- Marcações e contactos -->
+    <section class="secao" id="marcacoes" aria-labelledby="marcacoes-titulo">
+      <div class="wrap">
+        <div class="reservas">
+          <div class="reservas-texto">
+            <p class="olho claro">Marcações e contactos</p>
+            <h2 id="marcacoes-titulo">Marque a sua hora</h2>
+            <p>Marcação por telefone ou WhatsApp. Se não puder aparecer, avise-nos com 24 horas de antecedência.</p>
+          </div>
+          <div class="reservas-acoes">
+            <a class="telefone" href="tel:+351220000000">220 000 000</a>
+            <div class="reservas-botoes">
+              <a class="btn btn-claro" href="tel:+351220000000">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Ligar agora
+              </a>
+              <a class="btn btn-contorno-claro" href="mailto:geral@salao-exemplo.pt">Enviar email</a>
+            </div>
+            <p class="reservas-contactos">
+              <a href="mailto:geral@salao-exemplo.pt">geral@salao-exemplo.pt</a><br />
+              WhatsApp: 910 000 000<br />
+              Facebook: /salaoexemplo
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="rodape">
     <div class="wrap">
-      <p>Salão Exemplo, Porto</p>
-      <p>Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.</p>
+      <div class="rodape-topo">
+        <div>
+          <a class="rodape-marca" href="#topo">Salão Exemplo</a>
+          <p>Cabelo e unhas no Porto, por marcação.</p>
+        </div>
+        <nav aria-label="Ligações do rodapé">
+          <ul class="rodape-links">
+            <li><a href="#casa">O salão</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#horario">Horário</a></li>
+            <li><a href="#morada">Morada</a></li>
+            <li><a href="#marcacoes">Marcações</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="rodape-nota">
+        Página de exemplo da <a href="https://ricky-7qa.github.io/websimples/">WebSimples</a>. Nome, morada, telefone, email e preços são fictícios.
+      </p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var cabecalho = document.querySelector('.cabecalho');
+      var botao = document.getElementById('menu-btn');
+      var painel = document.getElementById('menu-movel');
+
+      function fecharMenu() {
+        botao.setAttribute('aria-expanded', 'false');
+        botao.setAttribute('aria-label', 'Abrir menu');
+        painel.hidden = true;
+      }
+
+      botao.addEventListener('click', function () {
+        var aberto = botao.getAttribute('aria-expanded') === 'true';
+        botao.setAttribute('aria-expanded', String(!aberto));
+        botao.setAttribute('aria-label', aberto ? 'Abrir menu' : 'Fechar menu');
+        painel.hidden = aberto;
+      });
+
+      painel.addEventListener('click', function (evento) {
+        if (evento.target.closest('a')) fecharMenu();
+      });
+
+      document.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Escape' && !painel.hidden) {
+          fecharMenu();
+          botao.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 860) fecharMenu();
+      });
+
+      window.addEventListener('scroll', function () {
+        cabecalho.classList.toggle('fixo', window.scrollY > 8);
+      }, { passive: true });
+
+      // Destacar o dia de hoje na tabela de horário
+      try {
+        var hoje = new Date().getDay();
+        var linhas = document.querySelectorAll('.horas tr[data-dias]');
+        linhas.forEach(function (linha) {
+          var dias = linha.getAttribute('data-dias').split(',');
+          if (dias.indexOf(String(hoje)) !== -1) {
+            linha.classList.add('hoje');
+            var marca = linha.querySelector('.marca-hoje');
+            if (marca) marca.hidden = false;
+          }
+        });
+      } catch (erro) {
+        // sem destaque; a tabela continua legível
+      }
+    })();
+  </script>
 
 </body>
 </html>
